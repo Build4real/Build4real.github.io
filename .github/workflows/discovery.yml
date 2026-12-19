@@ -5,7 +5,7 @@ on:
     - cron: '19 */6 * * *'
   push:
     branches: [main]
-    paths: ['index.html','desk.*','workspace.*','backend/**','.github/workflows/discovery.yml']
+    paths: ['index.html','desk.*','workspace.*','dashboard.*','backend/**','.github/workflows/discovery.yml']
 permissions:
   contents: read
   pages: write
@@ -22,7 +22,7 @@ jobs:
       - run: python3 backend/refresh.py
         env:
           GITHUB_TOKEN: ${{ github.token }}
-      - run: mkdir site && cp index.html workspace.css workspace.js desk.html desk.css desk.js feed.json site/
+      - run: mkdir site && cp dashboard.css dashboard.js index.html workspace.css workspace.js desk.html desk.css desk.js feed.json site/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
