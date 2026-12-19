@@ -1,0 +1,77 @@
+{
+  "generated": "2026-12-19",
+  "items": [
+    {
+      "title": "Wire `AppThemeProvider` & `ThemeToggle` into `RootLayout`/`Navbar` and add `dark:` classes across all portal pages",
+      "url": "https://github.com/pendulum-max/Veritag/issues/321",
+      "repo": "pendulum-max/Veritag",
+      "updated": "2026-12-19T03:16:05Z"
+    },
+    {
+      "title": "[Bug] `get_wraps` accepts any `limit`, and `get_all_wraps_for_user` passes `u32::MAX`",
+      "url": "https://github.com/zintarh/stellar-wrap-contract/issues/990",
+      "repo": "zintarh/stellar-wrap-contract",
+      "updated": "2026-12-19T03:15:49Z"
+    },
+    {
+      "title": "CLI: add `corridor doctor` environment & Horizon/RPC/Postgres connectivity diagnostic command",
+      "url": "https://github.com/corridor-in-a-box/corridor-in-a-box/issues/1033",
+      "repo": "corridor-in-a-box/corridor-in-a-box",
+      "updated": "2026-12-19T03:15:36Z"
+    },
+    {
+      "title": "Web: fix layout problems at 320px width",
+      "url": "https://github.com/standing-order-labs/standing-order/issues/206",
+      "repo": "standing-order-labs/standing-order",
+      "updated": "2026-12-19T03:14:59Z"
+    },
+    {
+      "title": "Add missing unit tests for `errors.ts`, `ingestion.ts`, `parseVerifyUri`, `parseAuthenticatorDataFlags`, and boundary cases",
+      "url": "https://github.com/pendulum-max/Veritag/issues/290",
+      "repo": "pendulum-max/Veritag",
+      "updated": "2026-12-19T03:14:55Z"
+    },
+    {
+      "title": "[infra] Read poll interval, batch size and pool size from the environment",
+      "url": "https://github.com/ExcelDsigN-tech/soroban-sql-sync/issues/132",
+      "repo": "ExcelDsigN-tech/soroban-sql-sync",
+      "updated": "2026-12-19T03:14:44Z"
+    },
+    {
+      "title": "Add `as const` to HttpMethod and the header constants",
+      "url": "https://github.com/catalyst-ts/catalyst-ts/issues/15",
+      "repo": "catalyst-ts/catalyst-ts",
+      "updated": "2026-12-19T03:13:49Z"
+    },
+    {
+      "title": "Use a numeric level order in the internal diagnostics logger",
+      "url": "https://github.com/catalyst-ts/catalyst-ts/issues/12",
+      "repo": "catalyst-ts/catalyst-ts",
+      "updated": "2026-12-19T03:13:42Z"
+    },
+    {
+      "title": "parseParameter and unquote are duplicated",
+      "url": "https://github.com/catalyst-ts/catalyst-ts/issues/10",
+      "repo": "catalyst-ts/catalyst-ts",
+      "updated": "2026-12-19T03:13:37Z"
+    },
+    {
+      "title": "chore: declare lint-staged and fix the pre-commit hook",
+      "url": "https://github.com/kellymusk/Aframp/issues/1364",
+      "repo": "kellymusk/Aframp",
+      "updated": "2026-12-19T03:13:28Z"
+    },
+    {
+      "title": "Remove dead `error = undefined` assignments in the filter chain",
+      "url": "https://github.com/catalyst-ts/catalyst-ts/issues/3",
+      "repo": "catalyst-ts/catalyst-ts",
+      "updated": "2026-12-19T03:13:22Z"
+    },
+    {
+      "title": "`DatasetCharacteristics` accepts image shapes, channel and class counts that `recommend_architecture` then can't turn into an `ArchitectureSpec`, and the error names `input_shape`, a field the caller never set",
+      "url": "https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/609",
+      "repo": "ML4SCI/DeepLense-AI-Scientist",
+      "updated": "2026-12-19T03:12:54Z"
+    }
+  ]
+}

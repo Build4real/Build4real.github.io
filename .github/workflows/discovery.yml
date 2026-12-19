@@ -1,0 +1,29 @@
+name: Refresh opportunity dashboard
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '19 */6 * * *'
+  push:
+    branches: [main]
+    paths: ['index.html','desk.*','backend/**','.github/workflows/discovery.yml']
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: dashboard-pages
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: github-pages
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 backend/refresh.py
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - run: mkdir site && cp index.html desk.css desk.js feed.json site/
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - uses: actions/deploy-pages@v4
