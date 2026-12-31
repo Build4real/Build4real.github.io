@@ -1,16 +1,21 @@
 import {store,bindStorage,bindProposal} from './privacy-ui.mjs';
-import {queueKey,lanes,safeURL,githubIssue,taskState,setTaskState,catalogRows,filterRows} from './hub-model.mjs';
+import {queueKey,lanes,safeURL,githubIssue,taskState,setTaskState,catalogRows,filterRows} from './hub-model.mjs?v=curriculum-1';
 const node = id => document.getElementById(id);
 const make = (tag,text,cls) => { const el = document.createElement(tag); if (text !== undefined) el.textContent = text; if(cls)el.className=cls; return el; };
 let rows = [];
 function renderResources() {
-  const matches = filterRows(rows,node('resource-search').value,node('resource-type').value);
-  node('resource-count').textContent = matches.length + ' matching resources, paths and challenges';
+  const matches = filterRows(rows,node('resource-search').value,node('resource-type').value,node('resource-level').value);
+  node('resource-count').textContent = matches.length + ' matching resources, modules and challenges';
   const cards = matches.map(item => {
     const card = make('article',undefined,'resource-card');
     card.append(make('span',item.tag || item.category,'tag'),make('h3',item.name),make('p',item.summary));
-    if(item.detail)card.append(make('p',item.detail));
-    if(item.steps?.length){const steps=make('details');steps.append(make('summary','Roadmap steps'));const list=make('ol');item.steps.forEach(s=>list.append(make('li',s)));steps.append(list);card.append(steps);}
+    if(item.detail)card.append(make('p',item.type==='curriculum' ? 'Build: '+item.detail : item.detail));
+    if(item.type==='curriculum'){
+      card.append(make('small',item.prerequisiteNames?.length?'Prerequisites: '+item.prerequisiteNames.join(', '):'Prerequisites: none'));
+      if(item.problemNames?.length)card.append(make('small','Related problem briefs: '+item.problemNames.join(', ')));
+      for(const entry of item.references ?? []){const url=safeURL(entry.url);if(url){const a=make('a',entry.name+' ↗');a.href=url;card.append(a);}}
+    }
+    if(item.steps?.length){const steps=make('details');steps.append(make('summary',item.type==='curriculum'?'Learning steps':'Roadmap steps'));const list=make('ol');item.steps.forEach(s=>list.append(make('li',s)));steps.append(list);card.append(steps);}
     if(item.challenge_summary){
       const labels={'official':'Organizer-published problem summary','themes':'Organizer themes (not fixed problems)','not-published':'Problems not published or verified','not-verified':'Details not verified'};
       card.append(make('small',labels[item.challenge_status] || 'Check organizer details'));
@@ -31,10 +36,17 @@ function renderResources() {
   if (!cards.length)node('resources').append(make('p','No results. Try a broader query or category.'));
 }
 node('resource-search').addEventListener('input',renderResources);
-node('resource-type').addEventListener('change',renderResources);
-document.querySelectorAll('[data-filter]').forEach(link=>link.addEventListener('click',()=>{node('resource-type').value=link.dataset.filter;renderResources();}));
+node('resource-type').addEventListener('change',()=>{
+  if(node('resource-type').value!=='curriculum')node('resource-level').value='all';
+  renderResources();
+});
+node('resource-level').addEventListener('change',()=>{
+  if(node('resource-level').value!=='all')node('resource-type').value='curriculum';
+  renderResources();
+});
+document.querySelectorAll('[data-filter]').forEach(link=>link.addEventListener('click',()=>{node('resource-type').value=link.dataset.filter;node('resource-level').value='all';renderResources();}));
 try {
-  const response = await fetch('./data/catalog.json',{signal:AbortSignal.timeout(10000)});
+  const response = await fetch('./data/catalog.json?v=curriculum-1',{signal:AbortSignal.timeout(10000)});
   if(!response.ok)throw Error();
   rows = catalogRows(await response.json());
   renderResources();

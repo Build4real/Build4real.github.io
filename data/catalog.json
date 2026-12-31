@@ -1291,5 +1291,1089 @@
       "eligibility": "Independent local-first project; anyone can build",
       "limitations": "No actual household records or official metrics."
     }
+  ],
+  "curriculum": [
+    {
+      "id": "learn-cs-foundations",
+      "name": "CS and computational thinking",
+      "level": "beginner",
+      "category": "Foundations",
+      "source_url": "https://cs50.harvard.edu/x/",
+      "source_checked_at": "2026-12-31",
+      "eligibility": "Anyone; follow prerequisite modules or equivalent skills",
+      "limitations": "Use local synthetic fixtures; optional hosting or hardware not required.",
+      "summary": "Learn decomposition, control flow, arrays, maps and algorithm cost.",
+      "prerequisites": [],
+      "steps": [
+        "Trace pseudocode",
+        "Implement linear search and counting",
+        "Compare work as input grows"
+      ],
+      "deliverable": "A small algorithm notebook and runnable exercises",
+      "acceptance": [
+        "Solve 10 parameterized fixtures",
+        "Explain linear vs quadratic growth using operation counts",
+        "Document edge cases"
+      ],
+      "problem_ids": []
+    },
+    {
+      "id": "learn-terminal-linux",
+      "name": "Linux shell and files",
+      "level": "beginner",
+      "category": "Developer foundations",
+      "source_url": "https://www.gnu.org/software/bash/manual/bash.pdf",
+      "source_checked_at": "2026-12-31",
+      "eligibility": "Anyone; follow prerequisite modules or equivalent skills",
+      "limitations": "Use local synthetic fixtures; optional hosting or hardware not required.",
+      "summary": "Navigate directories, permissions, pipes and text safely.",
+      "prerequisites": [
+        "learn-cs-foundations"
+      ],
+      "steps": [
+        "Use a disposable workspace",
+        "Compose filters and redirects",
+        "Check file permissions"
+      ],
+      "deliverable": "Repeatable local shell lab",
+      "acceptance": [
+        "Produce identical report on second run",
+        "Handle paths containing spaces",
+        "Explain read/write/execute and avoid destructive commands"
+      ],
+      "problem_ids": []
+    },
+    {
+      "id": "learn-git",
+      "name": "Git and open-source workflow",
+      "level": "beginner",
+      "category": "Developer foundations",
+      "source_url": "https://git-scm.com/book/en/v2",
+      "source_checked_at": "2026-12-31",
+      "eligibility": "Anyone; follow prerequisite modules or equivalent skills",
+      "limitations": "Use local synthetic fixtures; optional hosting or hardware not required.",
+      "summary": "Version and review small changes using local branches.",
+      "prerequisites": [
+        "learn-terminal-linux"
+      ],
+      "steps": [
+        "Initialize training repo",
+        "Commit, branch and resolve a synthetic conflict",
+        "Review a diff and write contribution notes"
+      ],
+      "deliverable": "Local Git repo with small branches",
+      "acceptance": [
+        "Recreate a clean branch from instructions",
+        "Resolve one synthetic conflict without losing changes",
+        "Write tested contribution evidence"
+      ],
+      "problem_ids": []
+    },
+    {
+      "id": "learn-python",
+      "name": "Python fundamentals",
+      "level": "beginner",
+      "category": "Programming",
+      "source_url": "https://docs.python.org/3/tutorial/",
+      "source_checked_at": "2026-12-31",
+      "eligibility": "Anyone; follow prerequisite modules or equivalent skills",
+      "limitations": "Use local synthetic fixtures; optional hosting or hardware not required.",
+      "summary": "Build local, typed-at-boundary Python utilities.",
+      "prerequisites": [
+        "learn-cs-foundations",
+        "learn-terminal-linux"
+      ],
+      "steps": [
+        "Practice functions and collections",
+        "Parse synthetic CSV",
+        "Handle explicit errors"
+      ],
+      "deliverable": "Runnable CSV analysis CLI",
+      "acceptance": [
+        "10 edge-case fixtures",
+        "Nonzero exit on malformed input",
+        "No raw invalid values in error reports"
+      ],
+      "problem_ids": [
+        "india-open-data-catalog-linter"
+      ]
+    },
+    {
+      "id": "learn-javascript",
+      "name": "JavaScript fundamentals and typed boundaries",
+      "level": "beginner",
+      "category": "Programming",
+      "source_url": "https://developer.mozilla.org/en-US/docs/Learn_web_development",
+      "source_checked_at": "2026-12-31",
+      "eligibility": "Anyone; follow prerequisite modules or equivalent skills",
+      "limitations": "Use local synthetic fixtures; optional hosting or hardware not required.",
+      "summary": "Use JS values, arrays, modules, promises, safe DOM rendering and basic typed contracts.",
+      "prerequisites": [
+        "learn-cs-foundations"
+      ],
+      "steps": [
+        "Write pure utility functions",
+        "Model an asynchronous timeout",
+        "Render local fixtures with textContent"
+      ],
+      "deliverable": "Browser utility with testable modules",
+      "acceptance": [
+        "10 tests including rejection",
+        "No innerHTML for untrusted input",
+        "Works from a local static server"
+      ],
+      "problem_ids": [],
+      "references": [
+        {
+          "name": "TypeScript handbook",
+          "url": "https://www.typescriptlang.org/docs/handbook/intro.html"
+        }
+      ]
+    },
+    {
+      "id": "learn-sql",
+      "name": "SQL and relational modeling",
+      "level": "beginner",
+      "category": "Databases",
+      "source_url": "https://www.sqlite.org/quickstart.html",
+      "source_checked_at": "2026-12-31",
+      "eligibility": "Anyone; follow prerequisite modules or equivalent skills",
+      "limitations": "Use local synthetic fixtures; optional hosting or hardware not required.",
+      "summary": "Model facts and dimensions with constraints and reproducible queries.",
+      "prerequisites": [
+        "learn-cs-foundations"
+      ],
+      "steps": [
+        "Create SQLite schema",
+        "Insert invented records",
+        "Write joins, aggregations and transactions"
+      ],
+      "deliverable": "Local SQL report and seed script",
+      "acceptance": [
+        "Reject duplicate key and invalid relation",
+        "Three reports reconcile with fixtures",
+        "Rollback test restores state"
+      ],
+      "problem_ids": [
+        "food-waste-ledger"
+      ]
+    },
+    {
+      "id": "learn-testing",
+      "name": "Testing and debugging",
+      "level": "beginner",
+      "category": "Quality",
+      "source_url": "https://docs.pytest.org/en/stable/",
+      "source_checked_at": "2026-12-31",
+      "eligibility": "Anyone; follow prerequisite modules or equivalent skills",
+      "limitations": "Use local synthetic fixtures; optional hosting or hardware not required.",
+      "summary": "Build regression tests around reproducible failures and contracts.",
+      "prerequisites": [
+        "learn-python",
+        "learn-git"
+      ],
+      "steps": [
+        "Write a failing regression",
+        "Fix code with small diff",
+        "Cover error handling boundaries"
+      ],
+      "deliverable": "Tests and defect reproduction notes",
+      "acceptance": [
+        "At least 15 deterministic cases",
+        "Demonstrate fail-before/pass-after",
+        "No real network required"
+      ],
+      "problem_ids": [],
+      "references": [
+        {
+          "name": "Standard-library unittest",
+          "url": "https://docs.python.org/3/library/unittest.html"
+        }
+      ]
+    },
+    {
+      "id": "learn-web-accessibility",
+      "name": "HTML, CSS and accessible UI",
+      "level": "beginner",
+      "category": "Frontend",
+      "source_url": "https://developer.mozilla.org/en-US/docs/Learn_web_development",
+      "source_checked_at": "2026-12-31",
+      "eligibility": "Anyone; follow prerequisite modules or equivalent skills",
+      "limitations": "Use local synthetic fixtures; optional hosting or hardware not required.",
+      "summary": "Build responsive semantic pages with keyboard and screen-reader-friendly structure.",
+      "prerequisites": [
+        "learn-javascript"
+      ],
+      "steps": [
+        "Label inputs and errors",
+        "Create responsive forms",
+        "Test keyboard and zoom"
+      ],
+      "deliverable": "Accessible fictional service form",
+      "acceptance": [
+        "Keyboard-only task completion",
+        "320px no horizontal overflow",
+        "Error recovery with associated text"
+      ],
+      "problem_ids": [
+        "accessible-service-form"
+      ]
+    },
+    {
+      "id": "learn-http-api",
+      "name": "HTTP, REST and API design",
+      "level": "intermediate",
+      "category": "Backend",
+      "source_url": "https://fastapi.tiangolo.com/tutorial/",
+      "source_checked_at": "2026-12-31",
+      "eligibility": "Anyone; follow prerequisite modules or equivalent skills",
+      "limitations": "Use local synthetic fixtures; optional hosting or hardware not required.",
+      "summary": "Implement deterministic local REST endpoints with schemas and status codes.",
+      "prerequisites": [
+        "learn-python",
+        "learn-testing"
+      ],
+      "steps": [
+        "Model request/response contracts",
+        "Add validation and error cases",
+        "Generate and review API schema"
+      ],
+      "deliverable": "Local CRUD API with synthetic records",
+      "acceptance": [
+        "10 contract tests",
+        "Reject malformed payload with 4xx",
+        "Consistent pagination with no network dependency"
+      ],
+      "problem_ids": []
+    },
+    {
+      "id": "learn-postgres",
+      "name": "PostgreSQL and transactions",
+      "level": "intermediate",
+      "category": "Databases",
+      "source_url": "https://www.postgresql.org/docs/current/tutorial.html",
+      "source_checked_at": "2026-12-31",
+      "eligibility": "Anyone; follow prerequisite modules or equivalent skills",
+      "limitations": "Use local synthetic fixtures; optional hosting or hardware not required.",
+      "summary": "Practice repeatable migrations, isolation and idempotency.",
+      "prerequisites": [
+        "learn-sql",
+        "learn-http-api"
+      ],
+      "steps": [
+        "Design schema and indexes",
+        "Write migration and rollback",
+        "Test concurrent duplicate requests"
+      ],
+      "deliverable": "Transactional local service database",
+      "acceptance": [
+        "Reject duplicate idempotency keys",
+        "Show EXPLAIN comparison",
+        "Backup/restore synthetic data"
+      ],
+      "problem_ids": []
+    },
+    {
+      "id": "learn-data-engineering",
+      "name": "Data engineering, ETL and schema validation",
+      "level": "intermediate",
+      "category": "Data engineering",
+      "source_url": "https://pandas.pydata.org/docs/getting_started/index.html",
+      "source_checked_at": "2026-12-31",
+      "eligibility": "Anyone; follow prerequisite modules or equivalent skills",
+      "limitations": "Invented records only; no production connectors or paid orchestration.",
+      "summary": "Implement a synthetic batch pipeline with explicit contracts, idempotency and recoverable backfill.",
+      "prerequisites": [
+        "learn-python",
+        "learn-sql",
+        "learn-testing"
+      ],
+      "steps": [
+        "Create deterministic partitioned source fixtures",
+        "Validate schema and normalize records",
+        "Exercise reruns, late data and backfill"
+      ],
+      "deliverable": "Local extract-transform-load pipeline, schema tests and runbook",
+      "acceptance": [
+        "Reprocessing same partition yields identical outputs",
+        "Reject malformed schema with count-only errors",
+        "Backfill fixture including late data reconciles expected aggregate"
+      ],
+      "problem_ids": [
+        "india-mandi-price-normalizer",
+        "sdg-indicator-integrity"
+      ]
+    },
+    {
+      "id": "learn-frontend-app",
+      "name": "Frontend state and components",
+      "level": "intermediate",
+      "category": "Frontend",
+      "source_url": "https://react.dev/learn",
+      "source_checked_at": "2026-12-31",
+      "eligibility": "Anyone; follow prerequisite modules or equivalent skills",
+      "limitations": "Use local synthetic fixtures; optional hosting or hardware not required.",
+      "summary": "Develop a local data application with loading, error and empty states.",
+      "prerequisites": [
+        "learn-web-accessibility",
+        "learn-http-api"
+      ],
+      "steps": [
+        "Break view into components",
+        "Validate state transitions",
+        "Test mocked API responses"
+      ],
+      "deliverable": "Responsive local dashboard",
+      "acceptance": [
+        "Tests for loading/error/empty/success",
+        "Keyboard navigation",
+        "No hidden analytics or user data"
+      ],
+      "problem_ids": [
+        "wash-audit"
+      ]
+    },
+    {
+      "id": "learn-container",
+      "name": "Containers and local reproducibility",
+      "level": "intermediate",
+      "category": "Delivery",
+      "source_url": "https://docs.docker.com/learn/",
+      "source_checked_at": "2026-12-31",
+      "eligibility": "Anyone; follow prerequisite modules or equivalent skills",
+      "limitations": "Use local synthetic fixtures; optional hosting or hardware not required.",
+      "summary": "Package an app to run reproducibly without privileged root access.",
+      "prerequisites": [
+        "learn-terminal-linux",
+        "learn-http-api"
+      ],
+      "steps": [
+        "Write Containerfile",
+        "Use explicit ports and volumes",
+        "Run health and shutdown checks"
+      ],
+      "deliverable": "Rootless service image with instructions",
+      "acceptance": [
+        "Rebuild from documented steps",
+        "Health endpoint returns expected status",
+        "No secrets in image or logs"
+      ],
+      "problem_ids": [],
+      "references": [
+        {
+          "name": "Podman rootless alternative",
+          "url": "https://docs.podman.io/en/latest/"
+        }
+      ]
+    },
+    {
+      "id": "learn-ci",
+      "name": "CI and release engineering",
+      "level": "intermediate",
+      "category": "Delivery",
+      "source_url": "https://docs.github.com/en/actions",
+      "source_checked_at": "2026-12-31",
+      "eligibility": "Anyone; follow prerequisite modules or equivalent skills",
+      "limitations": "Use local synthetic fixtures; optional hosting or hardware not required.",
+      "summary": "Run tests, validation and artifact checks on a personal practice repo.",
+      "prerequisites": [
+        "learn-git",
+        "learn-testing",
+        "learn-container"
+      ],
+      "steps": [
+        "Write least-privilege workflow",
+        "Pin third-party action revisions",
+        "Build tagged release and local verification"
+      ],
+      "deliverable": "CI workflow and artifact checksum notes",
+      "acceptance": [
+        "Failing test blocks release",
+        "Test suite runs on clean checkout",
+        "No secrets exposed in CI logs"
+      ],
+      "problem_ids": [
+        "workflow-permission-linter"
+      ]
+    },
+    {
+      "id": "learn-cloud-basics",
+      "name": "Cloud and infrastructure fundamentals",
+      "level": "intermediate",
+      "category": "Delivery",
+      "source_url": "https://kubernetes.io/docs/tutorials/",
+      "source_checked_at": "2026-12-31",
+      "eligibility": "Anyone; follow prerequisite modules or equivalent skills",
+      "limitations": "Use local synthetic fixtures; optional hosting or hardware not required.",
+      "summary": "Practice declarative deployment, service health, quotas and rollback locally.",
+      "prerequisites": [
+        "learn-container",
+        "learn-http-api"
+      ],
+      "steps": [
+        "Map app and service boundaries",
+        "Deploy on optional local cluster or manifest test",
+        "Exercise rollback and resource budget"
+      ],
+      "deliverable": "Deployment manifest and runbook",
+      "acceptance": [
+        "Validate resource requests/limits",
+        "Reproduce failed health check recovery",
+        "Document local fallback and zero-paid-service requirement"
+      ],
+      "problem_ids": []
+    },
+    {
+      "id": "learn-ml-math",
+      "name": "ML math and data preparation",
+      "level": "intermediate",
+      "category": "Machine learning",
+      "source_url": "https://numpy.org/doc/stable/user/absolute_beginners.html",
+      "source_checked_at": "2026-12-31",
+      "eligibility": "Anyone; follow prerequisite modules or equivalent skills",
+      "limitations": "Use local synthetic fixtures; optional hosting or hardware not required.",
+      "summary": "Understand arrays, distributions, scaling and reproducible splits.",
+      "prerequisites": [
+        "learn-python",
+        "learn-sql"
+      ],
+      "steps": [
+        "Generate synthetic data",
+        "Implement statistics and preprocessing",
+        "Avoid train/test leakage"
+      ],
+      "deliverable": "Reproducible feature-preparation notebook",
+      "acceptance": [
+        "Seeded split deterministic",
+        "Check scaling on held-out data",
+        "Compare baseline metric and document assumptions"
+      ],
+      "problem_ids": [],
+      "references": [
+        {
+          "name": "pandas",
+          "url": "https://pandas.pydata.org/docs/getting_started/index.html"
+        },
+        {
+          "name": "scikit-learn",
+          "url": "https://scikit-learn.org/stable/user_guide.html"
+        }
+      ]
+    },
+    {
+      "id": "learn-classical-ml",
+      "name": "Classical machine learning",
+      "level": "intermediate",
+      "category": "Machine learning",
+      "source_url": "https://scikit-learn.org/stable/user_guide.html",
+      "source_checked_at": "2026-12-31",
+      "eligibility": "Anyone; follow prerequisite modules or equivalent skills",
+      "limitations": "Use local synthetic fixtures; optional hosting or hardware not required.",
+      "summary": "Train simple classifiers and regression baselines before complex models.",
+      "prerequisites": [
+        "learn-ml-math",
+        "learn-testing"
+      ],
+      "steps": [
+        "Build baseline and model pipelines",
+        "Evaluate held-out split",
+        "Inspect errors and failure cases"
+      ],
+      "deliverable": "ML experiment report plus runnable script",
+      "acceptance": [
+        "Report accuracy/F1 or MAE as appropriate",
+        "Compare stable baseline",
+        "Test leakage guard with synthetic records"
+      ],
+      "problem_ids": [],
+      "issue_url": "https://github.com/Build4real/build-lab/issues/9"
+    },
+    {
+      "id": "learn-deep-learning",
+      "name": "Neural networks and deep learning",
+      "level": "intermediate",
+      "category": "Deep learning",
+      "source_url": "https://docs.pytorch.org/tutorials/",
+      "source_checked_at": "2026-12-31",
+      "eligibility": "Anyone; follow prerequisite modules or equivalent skills",
+      "limitations": "Use local synthetic fixtures; optional hosting or hardware not required.",
+      "summary": "Train a small CPU neural network, then inspect synthetic audio waveform and vision tensor representations.",
+      "prerequisites": [
+        "learn-classical-ml",
+        "learn-python"
+      ],
+      "steps": [
+        "Define and train a bounded CPU model",
+        "Compare tiny synthetic image and waveform tensors",
+        "Save/reload checkpoint and compare fixed evaluation"
+      ],
+      "deliverable": "Runnable CPU training example",
+      "acceptance": [
+        "Overfit tiny fixture as smoke",
+        "Reload gives matching inference",
+        "Report seed, shape checks for audio/vision, compute budget and held-out metric"
+      ],
+      "problem_ids": [],
+      "references": [
+        {
+          "name": "Computer vision",
+          "url": "https://huggingface.co/learn/computer-vision-course/unit0/welcome/welcome"
+        },
+        {
+          "name": "Audio",
+          "url": "https://huggingface.co/learn/audio-course/chapter0/introduction"
+        }
+      ]
+    },
+    {
+      "id": "learn-vision-multimodal",
+      "name": "Computer vision and multimodal AI",
+      "level": "advanced",
+      "category": "Multimodal AI",
+      "source_url": "https://huggingface.co/learn/computer-vision-course/unit0/welcome/welcome",
+      "source_checked_at": "2026-12-31",
+      "eligibility": "Anyone; follow prerequisite modules or equivalent skills",
+      "limitations": "No real faces, scraped photos, biometric recognition or paid model requirement; optional tiny licensed local model.",
+      "summary": "Build an image-classification or image-text matching exercise with original shapes and synthetic labels.",
+      "prerequisites": [
+        "learn-deep-learning"
+      ],
+      "steps": [
+        "Generate colored shapes and text descriptors",
+        "Create train/holdout split and baseline",
+        "Evaluate transformations, mismatched labels and abstention"
+      ],
+      "deliverable": "Local vision/multimodal benchmark with generated fixtures",
+      "acceptance": [
+        "At least 30 original images or synthetic feature fixtures",
+        "Report baseline vs model and seeded holdout metric",
+        "Reject unknown label and record mismatched image-text pairs"
+      ],
+      "problem_ids": []
+    },
+    {
+      "id": "learn-audio-voice",
+      "name": "Audio and voice AI fundamentals",
+      "level": "advanced",
+      "category": "Multimodal AI",
+      "source_url": "https://huggingface.co/learn/audio-course/chapter0/introduction",
+      "source_checked_at": "2026-12-31",
+      "eligibility": "Anyone; follow prerequisite modules or equivalent skills",
+      "limitations": "Generated tones only, no personal recordings, speech cloning or hosted voice service.",
+      "summary": "Build synthetic audio ingestion, waveform features, mock transcription contract and bounded voice workflow.",
+      "prerequisites": [
+        "learn-deep-learning",
+        "learn-python"
+      ],
+      "steps": [
+        "Generate sine tones and silence locally",
+        "Extract sample-rate and envelope features",
+        "Mock speech-to-text and timeout handling"
+      ],
+      "deliverable": "Reproducible synthetic audio feature and transcript-adapter demo",
+      "acceptance": [
+        "20 tone/silence/invalid sample fixtures",
+        "Validate audio duration and sample-rate normalization",
+        "Return typed timeout/unsupported response without retaining input"
+      ],
+      "problem_ids": []
+    },
+    {
+      "id": "learn-transformers",
+      "name": "Transformers and tokenization",
+      "level": "advanced",
+      "category": "LLMs",
+      "source_url": "https://huggingface.co/learn/llm-course/chapter1/1",
+      "source_checked_at": "2026-12-31",
+      "eligibility": "Anyone; follow prerequisite modules or equivalent skills",
+      "limitations": "Use local synthetic fixtures; optional hosting or hardware not required.",
+      "summary": "Learn tokenization, embeddings, attention and inference; distinguish prompt templates, adapter fine-tuning and full training.",
+      "prerequisites": [
+        "learn-deep-learning"
+      ],
+      "steps": [
+        "Inspect tokenizer edge cases",
+        "Trace minimal attention and masks",
+        "Compare frozen base vs mock adapter training budget; optional licensed tiny model"
+      ],
+      "deliverable": "Offline transformer learning notebook",
+      "acceptance": [
+        "Verify shapes and masks",
+        "Measure tokens and latency on fixtures",
+        "Explain adapter vs full training and license constraints; no weight redistribution"
+      ],
+      "problem_ids": [],
+      "references": [
+        {
+          "name": "Transformer research",
+          "url": "https://arxiv.org/abs/1706.03762"
+        },
+        {
+          "name": "PEFT adapters",
+          "url": "https://huggingface.co/docs/peft/index"
+        },
+        {
+          "name": "TRL",
+          "url": "https://huggingface.co/docs/trl/index"
+        }
+      ]
+    },
+    {
+      "id": "learn-finetuning-adapters",
+      "name": "Model adaptation, fine-tuning and licensing",
+      "level": "advanced",
+      "category": "LLM training",
+      "source_url": "https://huggingface.co/docs/peft/index",
+      "source_checked_at": "2026-12-31",
+      "eligibility": "Anyone; follow prerequisite modules or equivalent skills",
+      "limitations": "No paid compute, private training data or weight redistribution. Simulation is not a model-quality claim.",
+      "summary": "Compare frozen base vs lightweight adapter using a tiny local licensed model or deterministic simulated learning example.",
+      "prerequisites": [
+        "learn-transformers",
+        "learn-classical-ml"
+      ],
+      "steps": [
+        "Inspect model and library licenses",
+        "Use seeded split and mock adapter or CPU-only tiny training",
+        "Compare baseline/adapted metrics and document provenance"
+      ],
+      "deliverable": "Local adaptation experiment or clearly marked simulation report",
+      "acceptance": [
+        "Verify deterministic split without leakage",
+        "Record baseline vs adapted metric and parameter counts or simulation counts",
+        "Document license, data provenance, limitations and reproducibility"
+      ],
+      "problem_ids": [],
+      "references": [
+        {
+          "name": "TRL",
+          "url": "https://huggingface.co/docs/trl/index"
+        }
+      ]
+    },
+    {
+      "id": "learn-llm-inference",
+      "name": "LLM inference and structured output",
+      "level": "advanced",
+      "category": "LLMs",
+      "source_url": "https://github.com/ggml-org/llama.cpp",
+      "source_checked_at": "2026-12-31",
+      "eligibility": "Anyone; follow prerequisite modules or equivalent skills",
+      "limitations": "Use local synthetic fixtures; optional hosting or hardware not required.",
+      "summary": "Design local or mocked inference with structured responses and fixed latency/memory/token measurement.",
+      "prerequisites": [
+        "learn-transformers",
+        "learn-http-api"
+      ],
+      "steps": [
+        "Define structured response schema",
+        "Build mock and optional local adapter",
+        "Exercise invalid output and timeout"
+      ],
+      "deliverable": "Generation adapter with no paid API required",
+      "acceptance": [
+        "10 malformed/valid response fixtures",
+        "Bound retries and timeouts",
+        "Log metrics without prompts containing sensitive data"
+      ],
+      "problem_ids": [],
+      "references": [
+        {
+          "name": "OpenVINO CPU/edge",
+          "url": "https://docs.openvino.ai/"
+        },
+        {
+          "name": "vLLM optional GPU serving",
+          "url": "https://docs.vllm.ai/en/latest/"
+        }
+      ]
+    },
+    {
+      "id": "learn-inference-performance",
+      "name": "Inference performance and quantization",
+      "level": "advanced",
+      "category": "LLM inference",
+      "source_url": "https://github.com/ggml-org/llama.cpp",
+      "source_checked_at": "2026-12-31",
+      "eligibility": "Anyone; follow prerequisite modules or equivalent skills",
+      "limitations": "Mock/synthetic benchmark by default; optional CPU or available GPU with licensed model, no paid API or model redistribution.",
+      "summary": "Compare optional tiny licensed local model formats or synthetic inference backends under controlled budgets.",
+      "prerequisites": [
+        "learn-llm-inference",
+        "learn-transformers"
+      ],
+      "steps": [
+        "Fix workload, seed and test cases",
+        "Measure bounded p50/p95 latency, throughput and peak memory",
+        "Compare correctness and resource changes; document environment"
+      ],
+      "deliverable": "Local reproducible inference benchmark and trade-off report",
+      "acceptance": [
+        "At least 20 identical workload runs per configuration",
+        "Report p50/p95, throughput and memory with units",
+        "Report correctness and constraints without universal hardware claims"
+      ],
+      "problem_ids": [],
+      "references": [
+        {
+          "name": "OpenVINO",
+          "url": "https://docs.openvino.ai/"
+        },
+        {
+          "name": "vLLM optional GPU",
+          "url": "https://docs.vllm.ai/en/latest/"
+        }
+      ]
+    },
+    {
+      "id": "learn-rag",
+      "name": "Retrieval-augmented generation",
+      "level": "advanced",
+      "category": "LLMs / RAG",
+      "source_url": "https://qdrant.tech/documentation/",
+      "source_checked_at": "2026-12-31",
+      "eligibility": "Anyone; follow prerequisite modules or equivalent skills",
+      "limitations": "Use local synthetic fixtures; optional hosting or hardware not required.",
+      "summary": "Build document Q&A on synthetic handbook snippets with citations and abstention.",
+      "prerequisites": [
+        "learn-llm-inference",
+        "learn-sql"
+      ],
+      "steps": [
+        "Chunk invented text",
+        "Implement deterministic retrieval",
+        "Score cited extracted responses"
+      ],
+      "deliverable": "Local document Q&A benchmark",
+      "acceptance": [
+        "20 seeded questions and hit@3 ≥ 0.8",
+        "Verify citation span",
+        "Abstain on unsupported answer"
+      ],
+      "problem_ids": [],
+      "references": [
+        {
+          "name": "FAISS",
+          "url": "https://faiss.ai/"
+        },
+        {
+          "name": "Build Lab document QA brief",
+          "url": "https://github.com/Build4real/build-lab/blob/main/briefs/04-document-qa.md"
+        }
+      ]
+    },
+    {
+      "id": "learn-typed-tools",
+      "name": "Typed tools and function calling",
+      "level": "advanced",
+      "category": "Agent engineering",
+      "source_url": "https://docs.pydantic.dev/latest/",
+      "source_checked_at": "2026-12-31",
+      "eligibility": "Anyone; follow prerequisite modules or equivalent skills",
+      "limitations": "Use local synthetic fixtures; optional hosting or hardware not required.",
+      "summary": "Build a schema-validated local tool registry with explicit error types.",
+      "prerequisites": [
+        "learn-llm-inference",
+        "learn-http-api"
+      ],
+      "steps": [
+        "Define JSON Schema tool inputs",
+        "Add allowlist and validator",
+        "Mock failures and approval states"
+      ],
+      "deliverable": "Deterministic tool runner with test fixtures",
+      "acceptance": [
+        "Reject unknown tool/invalid arguments",
+        "Typed results and errors",
+        "No arbitrary command or external write execution"
+      ],
+      "problem_ids": [],
+      "references": [
+        {
+          "name": "JSON Schema",
+          "url": "https://json-schema.org/learn/getting-started-step-by-step"
+        }
+      ]
+    },
+    {
+      "id": "learn-workflows",
+      "name": "Stateful workflows and agents",
+      "level": "advanced",
+      "category": "Agent engineering",
+      "source_url": "https://docs.langchain.com/oss/python/langgraph/overview",
+      "source_checked_at": "2026-12-31",
+      "eligibility": "Anyone; follow prerequisite modules or equivalent skills",
+      "limitations": "Use local synthetic fixtures; optional hosting or hardware not required.",
+      "summary": "Design bounded state transitions before adding optional model decisions.",
+      "prerequisites": [
+        "learn-typed-tools",
+        "learn-testing"
+      ],
+      "steps": [
+        "Define state and edges",
+        "Implement human interrupt with mock approval",
+        "Test resume and bounded loops"
+      ],
+      "deliverable": "Deterministic multi-step workflow",
+      "acceptance": [
+        "Test success, cancellation and interruption",
+        "Replay same input to same recorded result",
+        "No implicit write or side effect"
+      ],
+      "problem_ids": []
+    },
+    {
+      "id": "learn-mcp",
+      "name": "Model Context Protocol",
+      "level": "advanced",
+      "category": "Agent protocols",
+      "source_url": "https://modelcontextprotocol.io/specification/",
+      "source_checked_at": "2026-12-31",
+      "eligibility": "Anyone; follow prerequisite modules or equivalent skills",
+      "limitations": "Use local synthetic fixtures; optional hosting or hardware not required.",
+      "summary": "Implement a local MCP-style client/server using official SDK with read-only fixture tools.",
+      "prerequisites": [
+        "learn-typed-tools",
+        "learn-http-api"
+      ],
+      "steps": [
+        "Inspect capabilities",
+        "Expose schema-checked read-only tools",
+        "Test disconnected server and timeout"
+      ],
+      "deliverable": "Local MCP server and mock client",
+      "acceptance": [
+        "Discover and validate two tools",
+        "Fail closed on unknown tool",
+        "No secrets or public server deployment"
+      ],
+      "problem_ids": []
+    },
+    {
+      "id": "learn-a2a",
+      "name": "Agent-to-agent interoperability",
+      "level": "advanced",
+      "category": "Agent protocols",
+      "source_url": "https://a2a-protocol.org/latest/",
+      "source_checked_at": "2026-12-31",
+      "eligibility": "Anyone; follow prerequisite modules or equivalent skills",
+      "limitations": "Use local synthetic fixtures; optional hosting or hardware not required.",
+      "summary": "Model explicit task lifecycle and artifacts exchanged between local test agents.",
+      "prerequisites": [
+        "learn-workflows",
+        "learn-http-api"
+      ],
+      "steps": [
+        "Define task IDs and state",
+        "Send loopback request with mocked identities",
+        "Exercise cancellation and invalid transitions"
+      ],
+      "deliverable": "Two local mock agents and contract tests",
+      "acceptance": [
+        "Reject duplicate task submission",
+        "Propagate terminal state and cancellation",
+        "No real personal identities or external callbacks"
+      ],
+      "problem_ids": []
+    },
+    {
+      "id": "learn-harness-state-replay",
+      "name": "Agent harness: state and deterministic replay",
+      "level": "advanced",
+      "category": "Agent harness",
+      "source_url": "https://openai.com/index/harness-engineering/",
+      "source_checked_at": "2026-12-31",
+      "eligibility": "Anyone; follow prerequisite modules or equivalent skills",
+      "limitations": "Use local synthetic fixtures; optional hosting or hardware not required.",
+      "summary": "Build the harness around agent calls: persistent task state, event log and deterministic replay of recorded outputs.",
+      "prerequisites": [
+        "learn-workflows",
+        "learn-testing"
+      ],
+      "steps": [
+        "Define event schema and stable correlation ID",
+        "Checkpoint state and replay recorded mock events",
+        "Verify idempotent side-effect stubs"
+      ],
+      "deliverable": "Offline harness with trace file and replay command",
+      "acceptance": [
+        "30 synthetic traces including duplicates and crashes",
+        "Replay final state equals recorded final state",
+        "No repeated side-effect stubs after resume"
+      ],
+      "problem_ids": [],
+      "references": [
+        {
+          "name": "Inspect Codex open-source CLI",
+          "url": "https://github.com/openai/codex"
+        },
+        {
+          "name": "Long-running agent harness reference",
+          "url": "https://www.anthropic.com/research/effective-harnesses-for-long-running-agents"
+        }
+      ],
+      "issue_url": "https://github.com/Build4real/build-lab/issues/10"
+    },
+    {
+      "id": "learn-harness-sandbox",
+      "name": "Agent harness: sandbox and approvals",
+      "level": "advanced",
+      "category": "Agent harness",
+      "source_url": "https://owasp.org/projects/top-10-for-large-language-model-applications",
+      "source_checked_at": "2026-12-31",
+      "eligibility": "Anyone; follow prerequisite modules or equivalent skills",
+      "limitations": "Use local synthetic fixtures; optional hosting or hardware not required.",
+      "summary": "Enforce scoped tool permissions and write approval in a simulated environment.",
+      "prerequisites": [
+        "learn-harness-state-replay",
+        "learn-mcp"
+      ],
+      "steps": [
+        "Separate read and write capabilities",
+        "Use an isolated owned temporary workspace with allowlisted actions",
+        "Record approve/deny and validate permissions"
+      ],
+      "deliverable": "Policy-aware local mock tool harness",
+      "acceptance": [
+        "Reject forbidden path or tool",
+        "Deny write without explicit simulated approval",
+        "20 tests including prompt injection fixture and audit trace"
+      ],
+      "problem_ids": [],
+      "references": [
+        {
+          "name": "MCP protocol",
+          "url": "https://modelcontextprotocol.io/specification/"
+        }
+      ]
+    },
+    {
+      "id": "learn-harness-budgets",
+      "name": "Agent harness: budgets and cancellation",
+      "level": "advanced",
+      "category": "Agent harness",
+      "source_url": "https://docs.python.org/3/library/asyncio.html",
+      "source_checked_at": "2026-12-31",
+      "eligibility": "Anyone; follow prerequisite modules or equivalent skills",
+      "limitations": "Use local synthetic fixtures; optional hosting or hardware not required.",
+      "summary": "Bound model/tool calls with time, step and mocked token budgets, propagate cancellation.",
+      "prerequisites": [
+        "learn-harness-state-replay",
+        "learn-typed-tools"
+      ],
+      "steps": [
+        "Define limits and structured exits",
+        "Simulate delay, retry and backpressure",
+        "Cancel parent and child tasks deterministically"
+      ],
+      "deliverable": "Budgeted harness benchmark",
+      "acceptance": [
+        "20 timeout/retry/cancel cases",
+        "No orphan task after cancellation",
+        "Stop at configured budget and expose reason"
+      ],
+      "problem_ids": []
+    },
+    {
+      "id": "learn-agent-evals",
+      "name": "Eval harness and regression benchmark",
+      "level": "advanced",
+      "category": "Evaluation",
+      "source_url": "https://inspect.aisi.org.uk/",
+      "source_checked_at": "2026-12-31",
+      "eligibility": "Anyone; follow prerequisite modules or equivalent skills",
+      "limitations": "Use local synthetic fixtures; optional hosting or hardware not required.",
+      "summary": "Build versioned synthetic eval fixtures, deterministic scoring and trace-based debugging.",
+      "prerequisites": [
+        "learn-rag",
+        "learn-harness-sandbox",
+        "learn-harness-budgets"
+      ],
+      "steps": [
+        "Create benchmark cases and expected outcomes",
+        "Score retrieval, tool selection and refusal",
+        "Compare fixed baseline against patch"
+      ],
+      "deliverable": "Reproducible evaluation harness",
+      "acceptance": [
+        "At least 30 cases with pass/fail reason",
+        "Fail CI on agreed regression threshold",
+        "Record latency, calls and confidence limitations"
+      ],
+      "problem_ids": [],
+      "references": [
+        {
+          "name": "MLflow",
+          "url": "https://mlflow.org/docs/latest/"
+        },
+        {
+          "name": "Build Lab benchmark brief",
+          "url": "https://github.com/Build4real/build-lab/blob/main/briefs/04-document-qa.md"
+        }
+      ]
+    },
+    {
+      "id": "learn-observability",
+      "name": "Production observability and safety",
+      "level": "advanced",
+      "category": "Operations",
+      "source_url": "https://opentelemetry.io/docs/",
+      "source_checked_at": "2026-12-31",
+      "eligibility": "Anyone; follow prerequisite modules or equivalent skills",
+      "limitations": "Use local synthetic fixtures; optional hosting or hardware not required.",
+      "summary": "Collect privacy-safe telemetry, failure budgets and repeatable incident simulations.",
+      "prerequisites": [
+        "learn-agent-evals",
+        "learn-ci"
+      ],
+      "steps": [
+        "Capture mock traces and counters",
+        "Redact synthetic secrets",
+        "Write health and rollback runbook"
+      ],
+      "deliverable": "Local observability and redaction demo",
+      "acceptance": [
+        "Correlate tool/LLM spans via synthetic ID",
+        "Demonstrate no raw secrets in logs",
+        "Reproduce one bounded incident and rollback"
+      ],
+      "problem_ids": [
+        "privacy-safe-log-redactor"
+      ],
+      "references": [
+        {
+          "name": "GenAI telemetry",
+          "url": "https://opentelemetry.io/docs/specs/semconv/gen-ai/"
+        }
+      ]
+    },
+    {
+      "id": "learn-delivery-harness",
+      "name": "Delivery harness and CI/CD",
+      "level": "advanced",
+      "category": "Delivery harness",
+      "source_url": "https://developer.harness.io/docs/continuous-integration/",
+      "source_checked_at": "2026-12-31",
+      "eligibility": "Anyone; follow prerequisite modules or equivalent skills",
+      "limitations": "Implement with local scripts and free/open-source tools. Harness CI is optional, provider terms and feature costs may differ; no subscription required.",
+      "summary": "Build a delivery test harness with policy checks, artifact verification and rollback. Harness CI/CD is an optional vendor product, distinct from agent runtime harnesses.",
+      "prerequisites": [
+        "learn-ci",
+        "learn-cloud-basics",
+        "learn-observability"
+      ],
+      "steps": [
+        "Write portable local acceptance pipeline",
+        "Simulate canary and rollback with mock deployment",
+        "Read optional Harness CI examples without account"
+      ],
+      "deliverable": "Local pipeline, evidence archive and release runbook",
+      "acceptance": [
+        "Fail policy or test gate prevents promotion",
+        "Verify artifact checksum on simulated deploy",
+        "Demonstrate rollback; no paid account required"
+      ],
+      "problem_ids": []
+    }
   ]
 }

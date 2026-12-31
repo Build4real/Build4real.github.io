@@ -8,7 +8,7 @@
 .path-card h3,.resource-card h3{font-size:21px;margin:14px 0 8px}
 .path-card p,.resource-card p{font-size:14px;margin:8px 0;line-height:1.55}
 .path-card a,.resource-card a{font-weight:700;font-size:14px;text-underline-offset:4px}
-.filters,.task-form{display:grid;grid-template-columns:1.5fr 1fr;gap:14px;align-items:end;background:#15212f;border:1px solid var(--line);padding:18px;border-radius:14px}
+.filters,.task-form{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:end;background:#15212f;border:1px solid var(--line);padding:18px;border-radius:14px}
 .filters label,.task-form label{margin:0}
 .filters input,.filters select,.task-form input{margin-top:7px}
 #resource-count,#task-status{font:600 12px/1.5 var(--mono);color:var(--green);margin:15px 0}
@@ -19,7 +19,7 @@
 .resource-card small{display:block;font-size:12px;margin:3px 0}
 .resource-card details{display:block;width:100%;background:var(--surface-ink);padding:11px 12px;margin:5px 0}
 .resource-card details summary{font-size:13px}
-.resource-card details ol{padding-left:19px;font-size:13px;color:var(--muted)}
+.resource-card details ol,.resource-card details ul{padding-left:19px;font-size:13px;color:var(--muted)}
 .resource-card>a{margin-top:auto;padding-top:13px}
 .task-form{grid-template-columns:1fr 1fr auto}
 .task-form button{margin:0}
