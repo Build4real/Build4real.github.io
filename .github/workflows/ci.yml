@@ -18,6 +18,7 @@ jobs:
           node-version: '22'
       - run: node --test tests/*.test.mjs
       - run: |
+          node --check network.js
           node --check hub.js
           node --check hub-model.mjs
           node --check privacy-store.mjs

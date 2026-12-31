@@ -11,6 +11,7 @@ on:
       - 'workspace.*'
       - 'dashboard.*'
       - 'hub*'
+      - 'network*'
       - 'privacy*'
       - 'data/**'
       - 'feed.json'
@@ -35,7 +36,7 @@ jobs:
       - name: Package static site
         run: |
           mkdir -p site/data
-          cp dashboard.css dashboard.js index.html workspace.css workspace.js desk.html desk.css desk.js feed.json hub.html hub.css hub.js hub-model.mjs privacy.html privacy.css privacy-page.js privacy-store.mjs privacy-ui.mjs site/
+          cp dashboard.css dashboard.js index.html workspace.css workspace.js desk.html desk.css desk.js feed.json hub.html hub.css hub.js hub-model.mjs privacy.html privacy.css privacy-page.js privacy-store.mjs privacy-ui.mjs network.js network.svg site/
           cp data/catalog.json site/data/
       - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
         with:

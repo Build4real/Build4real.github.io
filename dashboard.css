@@ -1,1 +1,18 @@
-.metrics,.planner{display:grid;gap:14px;margin:18px 0}.metrics{grid-template-columns:repeat(3,1fr)}.metrics>div,.planner{padding:20px;background:#e6eee6;border-radius:14px}.metrics strong{display:block;font:40px Georgia,serif}.planner{background:#f0eee3;grid-template-columns:minmax(200px,.8fr) minmax(250px,1.2fr)}.planner h3{font:28px Georgia,serif;margin:0}.planner select{display:block;width:100%;font:inherit;padding:8px;border:1px solid #85998d;border-radius:7px;background:white}.planner article,#queue article{background:white;border:1px solid #ccd8cc;border-radius:10px;padding:14px;margin-bottom:8px}.planner article p,#queue article p{margin:5px 0;font-size:14px}.planner article button,#queue article button{padding:5px 10px;font-size:14px;margin-right:6px}@media(max-width:680px){.planner{grid-template-columns:1fr}.metrics{gap:5px}.metrics>div{padding:10px;font-size:13px}.metrics strong{font-size:30px}}
+.board{border-top:1px solid var(--line);padding:40px 0}
+.board .row h2{margin:0}
+#stamp{font-family:var(--mono);font-size:11px;max-width:380px}
+.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:22px 0}
+.metrics>div{background:linear-gradient(145deg,#162638,#101923);border:1px solid var(--line);padding:22px;border-radius:16px;color:var(--muted);font-size:14px}
+.metrics strong{display:block;color:var(--ink);font:800 clamp(32px,5vw,56px)/1.15 var(--mono);letter-spacing:-.07em}
+.metrics>div:first-child strong{color:var(--green)}
+.planner{display:grid;grid-template-columns:minmax(220px,.8fr) minmax(250px,1.2fr);gap:25px;background:var(--surface);padding:26px;border:1px solid var(--line);border-radius:20px;margin:18px 0}
+.planner h3{font-size:26px;margin-bottom:9px}
+.planner p{font-size:14px}
+.planner article,#queue article,.project{background:var(--surface-ink);border:1px solid var(--line);border-radius:12px;padding:17px;margin-bottom:10px;overflow-wrap:anywhere}
+.planner article>a,#queue article>a{font-size:16px;font-weight:700}
+.planner article p,#queue article p{font-size:13px;margin:5px 0}
+.planner article button,#queue article button{padding:7px 12px;min-height:34px;font-size:12px;margin-top:9px;margin-right:8px}
+#queue article button:last-child{background:var(--surface-raised);color:var(--ink);border-color:var(--line)}
+.project h3{margin:0;font-size:19px}
+#threads{padding:16px 0;color:var(--muted)}
+@media(max-width:700px){.planner{grid-template-columns:1fr;padding:18px}.metrics{gap:7px}.metrics>div{padding:12px;font-size:12px}.metrics strong{font-size:31px}.board{padding:30px 0}}
