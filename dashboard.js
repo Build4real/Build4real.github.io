@@ -29,7 +29,7 @@ function renderQueue() {
   if (!queue.length) list.textContent='Add a recommended issue to start tracking work.';
   for (const item of queue) {
     const article=card(item);
-    article.append(element('p',item.done?'Completed':'In progress'),action(item.done?'Reopen':'Mark complete',()=>{item.done=!item.done;persist();}),action('Remove',()=>{queue=queue.filter(task=>task.url!==item.url);persist();}));
+    article.append(element('p',item.done?'Completed':item.status==='backlog'?'Backlog':'In progress'),action(item.done?'Reopen':'Mark complete',()=>{item.done=!item.done;item.status=item.done?'done':'doing';persist();}),action('Remove',()=>{queue=queue.filter(task=>task.url!==item.url);persist();}));
     list.append(article);
   }
 }
@@ -51,7 +51,7 @@ async function plan() {
     for(const item of ranked){
       const article=card(item);
       article.append(element('p',discussion?item.comments+' comments. Read the latest discussion and identify an unanswered question.':'Unassigned at last refresh. Check the issue and confirm scope with its maintainer.'));
-      article.append(action('Add to queue',event=>{if(!queue.some(task=>task.url===item.url))queue.push({...item,done:false});persist();event.target.textContent='Added to queue';}));
+      article.append(action('Add to queue',event=>{if(!queue.some(task=>task.url===item.url))queue.push({...item,status:'backlog',done:false});persist();event.target.textContent='Added to queue';}));
       list.append(article);
     }
   } catch {if(version===generation)list.textContent='Discovery unavailable. Retry or use the opportunity desk.';}

@@ -1,0 +1,33 @@
+export const queueKey = 'build4real-task-queue-v1';
+export const lanes = ['backlog','doing','done'];
+export function safeURL(value) {
+  if (typeof value !== 'string') return null;
+  try { const url = new URL(value); return url.protocol === 'https:' && !url.username && !url.password ? url.href : null; }
+  catch { return null; }
+}
+export function githubIssue(value) {
+  const url = safeURL(value);
+  if (!url) return null;
+  const u = new URL(url);
+  return u.hostname === 'github.com' && !u.port && /^\/[\w.-]+\/[\w.-]+\/issues\/\d+\/?$/.test(u.pathname) ? u.origin + u.pathname.replace(/\/$/, '') : null;
+}
+export function taskState(task) {
+  if (task.done) return 'done';
+  return task.status === 'backlog' ? 'backlog' : 'doing';
+}
+export function setTaskState(task, status) {
+  if (!lanes.includes(status)) throw new Error('Invalid status');
+  return {...task, status, done:status === 'done'};
+}
+export function catalogRows(catalog, now = Date.now()) {
+  return [
+    ...(catalog.resources ?? []).map(x => ({...x, type:x.category === 'Student benefits' ? 'benefits' : 'tools', detail:x.next_step, tag:x.access})),
+    ...(catalog.roadmaps ?? []).map(x => ({...x,type:'learning',detail:x.deliverable,tag:'Roadmap'})),
+    ...(catalog.opportunities ?? []).map(x => ({...x,type:'events',tag: x.status === 'closed' ? 'Closed' : x.deadline_utc && Date.parse(x.deadline_utc) < now ? 'Deadline passed' : x.submission_start_utc && Date.parse(x.submission_start_utc) > now ? 'Upcoming' : x.status === 'open' || x.submission_start_utc ? 'Listed as open' : x.status,detail:x.deadline_original ? 'Deadline: '+x.deadline_original : 'Verify deadline with organizer'})),
+    ...(catalog.roadmaps ?? []).map(x => ({...x,id:'project-'+x.id,type:'projects',detail:x.deliverable,tag:'Project path'}))
+  ];
+}
+export function filterRows(rows, search, type) {
+  const query = search.trim().toLowerCase();
+  return rows.filter(x => (type === 'all' || x.type === type) && [x.name,x.category,x.summary,x.detail,x.eligibility,x.limitations,x.tag].join(' ').toLowerCase().includes(query));
+}

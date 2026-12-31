@@ -1,0 +1,58 @@
+import {queueKey,lanes,safeURL,githubIssue,taskState,setTaskState,catalogRows,filterRows} from './hub-model.mjs';
+const node = id => document.getElementById(id);
+const make = (tag,text,cls) => { const el = document.createElement(tag); if (text !== undefined) el.textContent = text; if(cls)el.className=cls; return el; };
+let rows = [];
+function renderResources() {
+  const matches = filterRows(rows,node('resource-search').value,node('resource-type').value);
+  node('resource-count').textContent = matches.length + ' matching resources and paths';
+  const cards = matches.map(item => {
+    const card = make('article',undefined,'resource-card');
+    card.append(make('span',item.tag || item.category,'tag'),make('h3',item.name),make('p',item.summary));
+    if(item.detail)card.append(make('p',item.detail));
+    if(item.steps?.length){const steps=make('details');steps.append(make('summary','Roadmap steps'));const list=make('ol');item.steps.forEach(s=>list.append(make('li',s)));steps.append(list);card.append(steps);}
+    if(item.eligibility)card.append(make('small','Eligibility: '+item.eligibility));
+    if(item.limitations)card.append(make('small',item.limitations));
+    if(item.source_checked_at)card.append(make('small','Source checked '+item.source_checked_at));
+    const link = safeURL(item.source_url);if(link){ const a=make('a','Official source ↗');a.href=link;card.append(a);}
+    return card;
+  });
+  node('resources').replaceChildren(...cards);
+  if (!cards.length)node('resources').append(make('p','No results. Try a broader query or category.'));
+}
+node('resource-search').addEventListener('input',renderResources);
+node('resource-type').addEventListener('change',renderResources);
+document.querySelectorAll('[data-filter]').forEach(link=>link.addEventListener('click',()=>{node('resource-type').value=link.dataset.filter;renderResources();}));
+try {
+  const response = await fetch('./data/catalog.json',{signal:AbortSignal.timeout(10000)});
+  if(!response.ok)throw Error();
+  rows = catalogRows(await response.json());
+  renderResources();
+} catch {node('resource-count').textContent='Local catalog unavailable. Use official source links in the community workspace.';}
+let queue=[];
+function readQueue(){try{const value=JSON.parse(localStorage.getItem(queueKey));if(Array.isArray(value))queue=value.filter(x=>x && typeof x.title==='string' && typeof x.url==='string');}catch{}}
+function saveQueue(message){try{localStorage.setItem(queueKey,JSON.stringify(queue));node('task-status').textContent=message;}catch{node('task-status').textContent='Storage unavailable; changes last for this session only.';}renderBoard();}
+const labels={backlog:'Backlog',doing:'In progress',done:'Done'};
+function renderBoard(){
+  const columns=lanes.map(status=>{
+    const lane=make('section',undefined,'lane'),tasks=queue.filter(t=>taskState(t)===status);
+    lane.append(make('h3',labels[status]+' · '+tasks.length));
+    if(!tasks.length)lane.append(make('small','No tasks yet.'));
+    for(const task of tasks){const card=make('article',undefined,'task');card.append(make('p',task.title));
+      const link=githubIssue(task.url);if(link){const a=make('a','View GitHub issue ↗');a.href=link;card.append(a);}
+      const select=make('select');select.setAttribute('aria-label','Status for '+task.title);
+      for(const s of lanes){const option=make('option',labels[s]);option.value=s;option.selected=status===s;select.append(option);}
+      select.addEventListener('change',()=>{queue=queue.map(t=>t.url===task.url?setTaskState(t,select.value):t);saveQueue('Moved '+task.title+' to '+labels[select.value]+'.');});
+      card.append(select,document.createElement('br'));const remove=make('button','Remove');remove.type='button';remove.setAttribute('aria-label','Remove '+task.title);
+      remove.addEventListener('click',()=>{queue=queue.filter(t=>t.url!==task.url);saveQueue('Removed '+task.title+'.');});card.append(remove);lane.append(card);
+    }return lane;
+  });node('lanes').replaceChildren(...columns);
+}
+readQueue();renderBoard();
+window.addEventListener('storage',event=>{if(event.key===queueKey){readQueue();renderBoard();}});
+node('add-task').addEventListener('submit',e=>{
+  e.preventDefault();const title=node('task-title').value.trim(),raw=node('task-url').value.trim();if(!title)return;
+  const url=raw?githubIssue(raw):'local:'+crypto.randomUUID();
+  if(!url){node('task-status').textContent='Enter a public GitHub issue URL, or leave it blank.';return;}
+  if(queue.some(t=>t.url===url)){node('task-status').textContent='That issue is already on your board.';return;}
+  queue.push({title,url,repo:raw?new URL(url).pathname.split('/').slice(1,3).join('/'):'Personal task',status:'backlog',done:false});node('add-task').reset();saveQueue('Task added to backlog.');
+});
