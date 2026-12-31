@@ -1,3 +1,4 @@
+import {store,bindStorage,bindProposal} from './privacy-ui.mjs';
 import {queueKey,lanes,safeURL,githubIssue,taskState,setTaskState,catalogRows,filterRows} from './hub-model.mjs';
 const node = id => document.getElementById(id);
 const make = (tag,text,cls) => { const el = document.createElement(tag); if (text !== undefined) el.textContent = text; if(cls)el.className=cls; return el; };
@@ -29,8 +30,8 @@ try {
   renderResources();
 } catch {node('resource-count').textContent='Local catalog unavailable. Use official source links in the community workspace.';}
 let queue=[];
-function readQueue(){try{const value=JSON.parse(localStorage.getItem(queueKey));if(Array.isArray(value))queue=value.filter(x=>x && typeof x.title==='string' && typeof x.url==='string');}catch{}}
-function saveQueue(message){try{localStorage.setItem(queueKey,JSON.stringify(queue));node('task-status').textContent=message;}catch{node('task-status').textContent='Storage unavailable; changes last for this session only.';}renderBoard();}
+function readQueue(){queue=store.read(queueKey);}
+function saveQueue(message){node('task-status').textContent=store.write(queueKey,queue)?message:'Task changes could not be saved.';readQueue();renderBoard();}
 const labels={backlog:'Backlog',doing:'In progress',done:'Done'};
 function renderBoard(){
   const columns=lanes.map(status=>{
@@ -48,9 +49,10 @@ function renderBoard(){
   });node('lanes').replaceChildren(...columns);
 }
 readQueue();renderBoard();
-window.addEventListener('storage',event=>{if(event.key===queueKey){readQueue();renderBoard();}});
+bindStorage(()=>{readQueue();renderBoard();});
+bindProposal(node('challenge-proposal'),'https://github.com/Build4real/build-lab/issues/new?template=challenge.yml');
 node('add-task').addEventListener('submit',e=>{
-  e.preventDefault();const title=node('task-title').value.trim(),raw=node('task-url').value.trim();if(!title)return;
+  e.preventDefault();if(!store.enabled()){node('task-status').textContent='Enable browser saving before adding a task.';return;}const title=node('task-title').value.trim(),raw=node('task-url').value.trim();if(!title)return;
   const url=raw?githubIssue(raw):'local:'+crypto.randomUUID();
   if(!url){node('task-status').textContent='Enter a public GitHub issue URL, or leave it blank.';return;}
   if(queue.some(t=>t.url===url)){node('task-status').textContent='That issue is already on your board.';return;}

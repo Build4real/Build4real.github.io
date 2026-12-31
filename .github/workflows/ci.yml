@@ -16,8 +16,14 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: '22'
-      - run: node --test tests/hub.test.mjs
+      - run: node --test tests/*.test.mjs
       - run: |
           node --check hub.js
           node --check hub-model.mjs
+          node --check privacy-store.mjs
+          node --check privacy-ui.mjs
+          node --check workspace.js
+          node --check dashboard.js
+          node --check desk.js
+          node --check privacy-page.js
           python3 -m py_compile backend/refresh.py

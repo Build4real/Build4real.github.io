@@ -1,39 +1,46 @@
+import {store,bindStorage} from './privacy-ui.mjs';
+import {githubIssue} from './hub-model.mjs';
 const el = id => document.getElementById(id);
 let saved = [];
-try { saved = JSON.parse(localStorage.getItem('b4r-shortlist') || '[]'); } catch {}
+saved=store.read('b4r-shortlist');
+let currentRows=[], currentShortlist=false;
 let generation = 0;
 function render(rows, shortlist) {
+  currentRows=rows;currentShortlist=shortlist;
   const list = el('results');
   list.replaceChildren();
   el('heading').textContent = (shortlist ? 'Your shortlist' : 'Opportunity feed') + ' · ' + rows.length;
   if (!rows.length) list.textContent = shortlist ? 'Save an issue to start your shortlist.' : 'No matching issues. Try another topic.';
   for (const row of rows) {
-    if (!row.url.startsWith('https://github.com/')) continue;
+    const url=githubIssue(row.url); if(!url)continue;
     const card = document.createElement('article'), info = document.createElement('div');
     const link = document.createElement('a'), detail = document.createElement('small'), action = document.createElement('button');
-    link.href = row.url; link.textContent = row.title;
-    detail.textContent = row.repo + ' · Updated ' + row.updated.slice(0,10);
+    link.href = url; link.textContent = row.title;
+    detail.textContent = row.repo + ' · Updated ' + String(row.updated||'').slice(0,10);
     const exists = saved.some(item => item.url === row.url);
     action.textContent = exists ? 'Remove' : 'Save';
     action.onclick = () => {
+      if(!store.enabled()){el('status').textContent='Enable browser saving before adding a shortlist item.';return;}
       saved = exists ? saved.filter(item => item.url !== row.url) : [...saved,row];
-      try {localStorage.setItem('b4r-shortlist', JSON.stringify(saved));} catch {el('status').textContent = 'Storage unavailable. Shortlist lasts for this session.';}
+      if(!store.write('b4r-shortlist',saved))el('status').textContent='Shortlist changes could not be saved.';
+      saved=store.read('b4r-shortlist');
       render(shortlist ? saved : rows,shortlist);
     };
     info.append(detail,link); card.append(info,action); list.append(card);
   }
 }
-async function run(command) {
+async function run(command,live=false) {
   const id = ++generation;
   if (/^(show )?(saved|shortlist)$/i.test(command.trim())) {
-    el('status').textContent = 'Saved on this device'; render(saved,true); return;
+    el('status').textContent = store.enabled()?'Saved on this device':'Browser saving is off'; render(saved,true); return;
   }
   const topic = command.replace(/^(find|show|search for|search)\s+/i,'').replace(/\s+(issues|opportunities)$/i,'').trim();
-  el('status').textContent = 'Searching GitHub for open good first issues…';
+  el('status').textContent = live?'Searching GitHub for open good first issues…':'Searching the local public feed…';
   let rows, source;
   try {
+    if(!live) throw Error();
     const query = ['is:issue is:open archived:false label:"good first issue"',topic].filter(Boolean).join(' ');
-    const response = await fetch('https://api.github.com/search/issues?sort=updated&per_page=24&q=' + encodeURIComponent(query),{signal:AbortSignal.timeout(9000)});
+    const response = await fetch('https://api.github.com/search/issues?sort=updated&per_page=24&q=' + encodeURIComponent(query),{credentials:'omit',signal:AbortSignal.timeout(9000)});
     if (!response.ok) throw Error();
     rows = (await response.json()).items.map(i => ({url:i.html_url,title:i.title,repo:i.repository_url.split('/').slice(-2).join('/'),updated:i.updated_at}));
     source = 'Live GitHub search';
@@ -47,7 +54,8 @@ async function run(command) {
   if(id!==generation)return;
   el('status').textContent = source + ' · ' + rows.length + ' results'; render(rows,false);
 }
-el('ask').onsubmit = event => {event.preventDefault();run(el('prompt').value);};
+el('ask').onsubmit = event => {event.preventDefault();run(el('prompt').value,event.submitter?.value==='live');};
 el('presets').onclick = event => {if(event.target.tagName==='BUTTON'){el('prompt').value=event.target.textContent;run(el('prompt').value);}};
 el('all').onclick = () => {el('prompt').value='';run('');};
+bindStorage(()=>{saved=store.read('b4r-shortlist');render(currentShortlist?saved:currentRows,currentShortlist);});
 run('');
