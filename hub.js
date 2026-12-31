@@ -5,12 +5,22 @@ const make = (tag,text,cls) => { const el = document.createElement(tag); if (tex
 let rows = [];
 function renderResources() {
   const matches = filterRows(rows,node('resource-search').value,node('resource-type').value);
-  node('resource-count').textContent = matches.length + ' matching resources and paths';
+  node('resource-count').textContent = matches.length + ' matching resources, paths and challenges';
   const cards = matches.map(item => {
     const card = make('article',undefined,'resource-card');
     card.append(make('span',item.tag || item.category,'tag'),make('h3',item.name),make('p',item.summary));
     if(item.detail)card.append(make('p',item.detail));
     if(item.steps?.length){const steps=make('details');steps.append(make('summary','Roadmap steps'));const list=make('ol');item.steps.forEach(s=>list.append(make('li',s)));steps.append(list);card.append(steps);}
+    if(item.challenge_summary){
+      const labels={'official':'Organizer-published problem summary','themes':'Organizer themes (not fixed problems)','not-published':'Problems not published or verified','not-verified':'Details not verified'};
+      card.append(make('small',labels[item.challenge_status] || 'Check organizer details'));
+      if(item.challenge_summary !== item.summary) card.append(make('p',item.challenge_summary));
+      const challenge = safeURL(item.challenge_source_url); if(challenge && challenge !== safeURL(item.source_url)){const a=make('a','Challenge source ↗');a.href=challenge;card.append(a);}
+      for(const entry of item.challenge_links ?? []){const url=safeURL(entry.url);if(url){const a=make('a',entry.name+' ↗');a.href=url;card.append(a);}}
+      if(item.suggested_build)card.append(make('small','Independent build idea: '+item.suggested_build));
+    }
+    if(item.acceptance?.length){const details=make('details');details.append(make('summary','Acceptance criteria'));const list=make('ul');item.acceptance.forEach(s=>list.append(make('li',s)));details.append(list);card.append(details);}
+    if(item.issue_url){const url=githubIssue(item.issue_url);if(url){const a=make('a','View Build Lab issue ↗');a.href=url;card.append(a);}}
     if(item.eligibility)card.append(make('small','Eligibility: '+item.eligibility));
     if(item.limitations)card.append(make('small',item.limitations));
     if(item.source_checked_at)card.append(make('small','Source checked '+item.source_checked_at));

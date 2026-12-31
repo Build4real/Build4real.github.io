@@ -23,11 +23,12 @@ export function catalogRows(catalog, now = Date.now()) {
   return [
     ...(catalog.resources ?? []).map(x => ({...x, type:x.category === 'Student benefits' ? 'benefits' : 'tools', detail:x.next_step, tag:x.access})),
     ...(catalog.roadmaps ?? []).map(x => ({...x,type:'learning',detail:x.deliverable,tag:'Roadmap'})),
-    ...(catalog.opportunities ?? []).map(x => ({...x,type:'events',tag: x.status === 'closed' ? 'Closed' : x.deadline_utc && Date.parse(x.deadline_utc) < now ? 'Deadline passed' : x.submission_start_utc && Date.parse(x.submission_start_utc) > now ? 'Upcoming' : x.status === 'open' || x.submission_start_utc ? 'Listed as open' : x.status,detail:x.deadline_original ? 'Deadline: '+x.deadline_original : 'Verify deadline with organizer'})),
+    ...(catalog.opportunities ?? []).map(x => ({...x,type:'events',tag: x.status === 'closed' ? 'Closed' : x.deadline_utc && Date.parse(x.deadline_utc) <= now ? 'Deadline passed' : x.submission_start_utc && Date.parse(x.submission_start_utc) > now ? 'Upcoming' : !x.deadline_utc || x.registration_deadline_utc === null && x.status !== 'upcoming' ? 'Verify registration' : x.status === 'open' || x.submission_start_utc ? 'Listed as open' : x.status,detail:x.deadline_original ? 'Deadline: '+x.deadline_original : 'Verify deadline with organizer'})),
+    ...(catalog.problem_statements ?? []).map(x => ({...x,type:'problems',tag:x.source_kind === 'archived-challenge' ? 'Archived challenge inspiration' : 'Source-inspired brief',detail:x.region+' · '+x.source_organization})),
     ...(catalog.roadmaps ?? []).map(x => ({...x,id:'project-'+x.id,type:'projects',detail:x.deliverable,tag:'Project path'}))
   ];
 }
 export function filterRows(rows, search, type) {
   const query = search.trim().toLowerCase();
-  return rows.filter(x => (type === 'all' || x.type === type) && [x.name,x.category,x.summary,x.detail,x.eligibility,x.limitations,x.tag].join(' ').toLowerCase().includes(query));
+  return rows.filter(x => (type === 'all' || x.type === type) && [x.name,x.category,x.summary,x.detail,x.eligibility,x.limitations,x.tag,x.challenge_summary,x.suggested_build,x.region,x.source_organization,...(x.acceptance ?? [])].join(' ').toLowerCase().includes(query));
 }
