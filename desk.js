@@ -46,7 +46,7 @@ async function run(command,live=false) {
     source = 'Live GitHub search';
   } catch {
     try {
-      const data = await (await fetch('feed.json',{cache:'no-cache'})).json();
+      const data = await (await fetch('feed.json?v=workbench-3',{cache:'no-cache'})).json();
       rows = data.items.filter(i => (i.title+' '+i.repo).toLowerCase().includes(topic.toLowerCase()));
       source = 'Cached GitHub feed · '+data.generated.slice(0,10);
     } catch {if(id===generation){el('status').textContent='Search unavailable. Retry or open your shortlist.';el('results').replaceChildren();el('heading').textContent='Opportunity feed';}return;}

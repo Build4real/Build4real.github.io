@@ -64,7 +64,7 @@ node('plan').onsubmit=event=>{event.preventDefault();plan(true);};
 renderQueue();
 bindStorage(()=>{queue=store.read(key);renderQueue();});
 try {
-  const response=await fetch('feed.json',{cache:'no-store',signal:AbortSignal.timeout(10000)});
+  const response=await fetch('feed.json?v=workbench-3',{cache:'no-store',signal:AbortSignal.timeout(10000)});
   if(!response.ok)throw Error();
   feed=await response.json();
   node('count').textContent=feed.items.length;

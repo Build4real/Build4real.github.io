@@ -77,7 +77,7 @@ try {
   if(!response.ok)throw Error();
   rows = catalogRows(await response.json());
   catalogReady = true;
-  for(const count of document.querySelectorAll('[data-topic-count]'))count.textContent=String(filterRows(rows,'',count.dataset.topic).length);
+  for(const count of document.querySelectorAll('[data-topic-count]'))count.textContent=String(filterRows(rows,'',count.dataset.topicCount).length);
   renderResources();
 } catch {node('resource-count').textContent='Local catalog unavailable. Use official source links in the community workspace.';}
 let queue=[];

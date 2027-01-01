@@ -31,7 +31,7 @@ test('hub entry honors explicit deep-link topics, quick filters, level and reset
  ids.get('resource-level').value='all';
  const topics=['all','mcp','skills','tools','curriculum','problems','events'];
  const buttons=topics.map(topic=>{const n=new Element('button');n.dataset.topic=topic;return n;});
- const counts=topics.map(topic=>{const n=new Element('span');n.dataset.topicCount=topic;n.dataset.topic=topic;return n;});
+ const counts=topics.map(topic=>{const n=new Element('span');n.dataset.topicCount=topic;return n;});
  const links=['mcp','skills','curriculum'].map(filter=>{const n=new Element('a');n.dataset.filter=filter;return n;});
  let storageReads=0,writes=0,fetches=[];
  const catalog=JSON.parse(readFileSync(new URL('../data/catalog.json',import.meta.url)));
@@ -56,6 +56,7 @@ test('hub entry honors explicit deep-link topics, quick filters, level and reset
    assert.equal(type.value,'mcp');
    assert.equal(buttons[1].getAttribute('aria-pressed'),'true');
    assert.ok(results.children.some(card=>card.children.some(el=>el.textContent.includes('MCP'))));
+   assert.equal(Number(counts[1].textContent),results.children.length);
    assert.ok(Number(counts[1].textContent)>0);
    assert.match(status.textContent,/catalog entries/);
    buttons[2].dispatch('click');
@@ -70,6 +71,7 @@ test('hub entry honors explicit deep-link topics, quick filters, level and reset
    ids.get('resource-reset').dispatch('click');
    assert.equal(type.value,'all');assert.equal(level.value,'all');assert.equal(search.value,'');
    assert.ok(results.children.length>35);
+   assert.equal(Number(counts[0].textContent),results.children.length);
    links[0].dispatch('click');
    assert.equal(type.value,'mcp');
    assert.equal(fetches.length,1);
