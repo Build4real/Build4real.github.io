@@ -6,6 +6,7 @@
   <g id="module"><path d="M0 -29 36 -9 0 11 -36 -9Z" fill="#8cbdf2" stroke="#d0e6ff" stroke-opacity=".7"/><path d="M-36 -9 0 11 0 52 -36 32Z" fill="#304d77" stroke="#8ab8ef" stroke-opacity=".5"/><path d="M0 11 36 -9 36 32 0 52Z" fill="#466fa9" stroke="#95bfff" stroke-opacity=".55"/><path d="m-19 -9 19 -11 18 11L0 2Z" fill="#bfdfff" fill-opacity=".4"/></g>
  </defs>
  <ellipse cx="280" cy="285" rx="258" ry="194" fill="url(#halo)"/>
+ <g opacity=".65"><path d="M280 155 508 288 280 422 52 288Z" fill="#153742" stroke="#67949d"/><path d="M52 288 280 422 280 438 52 304Z" fill="#10242e" stroke="#476d78"/><path d="M280 422 508 288 508 304 280 438Z" fill="#1b3944" stroke="#476d78"/><path d="M280 190 449 288 280 387 111 288Z" stroke="#93e7bc" stroke-opacity=".45" stroke-dasharray="4 5"/><path d="M165 354 203 333 175 316 225 287M395 222 359 244 385 258 336 286" stroke="#91edc3" stroke-opacity=".6" stroke-width="2"/></g>
  <g stroke="#5f8996" stroke-opacity=".28"><path d="m280 75 230 133v90L280 431 50 298v-90Z"/><path d="m50 208 230 133 230-133M280 341v90"/><path d="m100 237 180-104 180 104M100 266 180 312 360 208M200 324 380 220M139 260 319 364M252 169 432 273M104 208 334 341"/><path stroke-dasharray="4 7" d="M280 75v266M50 298 280 165 510 298"/></g>
  <g stroke="#75f2b5" stroke-width="2" stroke-dasharray="4 6" stroke-linecap="round"><path d="M136 180 244 231M386 120 308 220M418 311 316 273M155 351 241 286"/></g>
  <use href="#module" x="136" y="154"/><use href="#module" x="386" y="94"/><use href="#module" x="418" y="290"/><use href="#module" x="155" y="329"/>

@@ -8,6 +8,11 @@ export function localStore(storage) {
   return {
     enabled,
     enable() { try {storage.setItem(storageKeys.permission,'yes'); return enabled();} catch {return false;} },
+    startFresh() {
+      // Only called after the explicit destructive confirmation in the UI.
+      if (!this.clear()) return false;
+      return this.enable();
+    },
     read(key) {
       if (!enabled() || ![storageKeys.queue,storageKeys.shortlist].includes(key)) return [];
       try {const items=JSON.parse(storage.getItem(key)); return Array.isArray(items) ? items.filter(item=>item && typeof item.title==='string' && typeof item.url==='string') : [];}

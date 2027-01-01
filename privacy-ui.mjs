@@ -3,10 +3,15 @@ let storage;
 try {storage=window.localStorage;} catch {}
 export const store = localStore(storage);
 export function bindStorage(onChange=()=>{}) {
-  const status=document.querySelector('[data-storage-status]'), enable=document.querySelector('[data-storage-enable]'), clear=document.querySelector('[data-storage-clear]');
-  const update=()=>{if(status)status.textContent=store.enabled()?'Browser saving is enabled.':'Browser saving is off.'; if(enable)enable.disabled=store.enabled();};
+  const status=document.querySelector('[data-storage-status]'), enable=document.querySelector('[data-storage-enable]'), clear=document.querySelector('[data-storage-clear]'), fresh=document.querySelector('[data-storage-fresh]');
+  const update=()=>{if(status)status.textContent=store.enabled()?'Browser saving is enabled.':'Browser saving is off.'; if(enable)enable.disabled=store.enabled(); if(fresh)fresh.disabled=store.enabled();};
   const changed=()=>{update();onChange();};
   enable?.addEventListener('click',()=>{if(store.enable())changed();else if(status)status.textContent='This browser does not permit saving.';});
+  fresh?.addEventListener('click',()=>{
+    if(!window.confirm('Delete older Build4Real tasks and shortlist on this browser and start fresh?'))return;
+    const ok=store.startFresh();changed();
+    if(status)status.textContent=ok?'Previous local saves cleared. Browser saving is enabled.':'Could not start fresh. Check your browser’s site-data settings.';
+  });
   clear?.addEventListener('click',()=>{
     if(!window.confirm('Clear all Build4Real saved tasks, shortlist and browser-saving preference on this browser?'))return;
     const ok=store.clear();changed();

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "source_checked_at": "2026-12-31",
+  "source_checked_at": "2027-01-01",
   "resources": [
     {
       "id": "git",
@@ -109,15 +109,15 @@
     {
       "id": "mcp-python",
       "name": "MCP Python SDK",
-      "category": "Agent protocols",
+      "category": "MCP",
       "access": "open-source",
       "license": "MIT",
       "summary": "Build Model Context Protocol clients and servers.",
       "source_url": "https://github.com/modelcontextprotocol/python-sdk",
-      "source_checked_at": "2026-12-31",
+      "source_checked_at": "2027-01-01",
       "eligibility": "Anyone",
-      "limitations": "A connected service may have its own charges, credentials and policies.",
-      "next_step": "Start with a read-only fixture tool and explicit input schema."
+      "limitations": "Choose a supported SDK release and matching protocol revision. Connected services may charge and require credentials or separate policy review.",
+      "next_step": "Start with schema-checked synthetic tools over local stdio on a pinned SDK."
     },
     {
       "id": "qdrant",
@@ -196,6 +196,227 @@
       "eligibility": "Eligible verified students; school email and account terms",
       "limitations": "Limited services/credit and duration; monitor consumption, avoid upgrading without consent, delete unused resources.",
       "next_step": "Run a cost-bounded demo only after confirming terms and eligibility."
+    },
+    {
+      "id": "mcp-typescript",
+      "name": "MCP TypeScript SDK v2",
+      "category": "MCP",
+      "access": "open-source",
+      "license": "Apache-2.0 / MIT (transition); docs CC-BY-4.0",
+      "summary": "Build MCP clients and servers on the stable v2 SDK line for the 2026-07-28 protocol.",
+      "source_url": "https://github.com/modelcontextprotocol/typescript-sdk",
+      "source_checked_at": "2027-01-01",
+      "eligibility": "Anyone",
+      "limitations": "Check the release license and migration guide; do not mix v1 and v2 package imports. Connected services may charge.",
+      "next_step": "Implement a stdio server with a typed synthetic catalog lookup; pin a compatible release."
+    },
+    {
+      "id": "mcp-inspector",
+      "name": "MCP Inspector",
+      "category": "MCP",
+      "access": "open-source",
+      "license": "Apache-2.0 / MIT (transition); docs CC-BY-4.0",
+      "summary": "Inspect and debug local MCP tools, resources, prompts and transports without a language model.",
+      "source_url": "https://github.com/modelcontextprotocol/inspector",
+      "source_checked_at": "2027-01-01",
+      "eligibility": "Anyone",
+      "limitations": "Treat tool annotations and output as untrusted. Keep the inspector local, preserve authentication and never connect production credentials.",
+      "next_step": "Use a pinned release against an owned fixture server; inspect invalid-input errors and capture a test report."
+    },
+    {
+      "id": "mcp-registry",
+      "name": "Official MCP Registry",
+      "category": "MCP",
+      "access": "open-source",
+      "license": "Apache-2.0 / MIT (transition); docs CC-BY-4.0",
+      "summary": "Discover published server metadata from the upstream open registry project; its public service is a catalog, not an endorsement.",
+      "source_url": "https://github.com/modelcontextprotocol/registry",
+      "source_checked_at": "2027-01-01",
+      "eligibility": "Anyone",
+      "limitations": "An individual listed server may be proprietary, hosted, unsafe or paid. Registry source licensing is not server licensing.",
+      "next_step": "Inspect server metadata, then separately verify repository ownership, license, pinned release and requested permissions; do not install automatically."
+    },
+    {
+      "id": "mcp-ext-skills",
+      "name": "Skills over MCP extension",
+      "category": "MCP / Agent Skills",
+      "access": "open-source",
+      "license": "Apache-2.0",
+      "summary": "Optional extension for remote discovery and on-demand retrieval of Agent Skills from an MCP server.",
+      "source_url": "https://github.com/modelcontextprotocol/ext-skills",
+      "source_checked_at": "2027-01-01",
+      "eligibility": "Anyone",
+      "limitations": "Host and SDK support varies; verify the support matrix. Skill content is untrusted and digest verification does not confer trust or grant execution.",
+      "next_step": "Test a mock manifest with an origin, file digests and capability negotiation; detect one changed file."
+    },
+    {
+      "id": "mcp-ext-apps",
+      "name": "MCP Apps",
+      "category": "MCP",
+      "access": "open-source",
+      "license": "Apache-2.0 / MIT (transition); docs CC-BY-4.0",
+      "summary": "Reference SDK and examples for embedded, interactive UI resources in hosts supporting the MCP Apps extension.",
+      "source_url": "https://github.com/modelcontextprotocol/ext-apps",
+      "source_checked_at": "2027-01-01",
+      "eligibility": "Anyone",
+      "limitations": "Host support varies. Sandbox and origin/capability restrictions still matter; do not expose personal data or grant extra permissions.",
+      "next_step": "Build a synthetic read-only issue-count visualization in a local test host; verify fallback when the extension is unavailable."
+    },
+    {
+      "id": "agent-skills-spec",
+      "name": "Agent Skills specification and reference tooling",
+      "category": "Agent Skills",
+      "access": "open-source",
+      "license": "Apache-2.0",
+      "summary": "Portable SKILL.md directory format, reference tooling and progressive loading conventions.",
+      "source_url": "https://github.com/agentskills/agentskills",
+      "source_checked_at": "2027-01-01",
+      "eligibility": "Anyone",
+      "limitations": "The format is open; individual skill packs have their own licenses. Audit scripts and instruction content before loading or executing.",
+      "next_step": "Create a local read-only CSV review skill, inspect optional files, and validate its metadata with a compatible reference validator."
+    },
+    {
+      "id": "agents-md",
+      "name": "AGENTS.md",
+      "category": "Agent Skills / repository guidance",
+      "access": "open-source",
+      "license": "MIT",
+      "summary": "Repository-scoped Markdown guidance for coding agents, distinct from reusable SKILL.md procedures.",
+      "source_url": "https://github.com/agentsmd/agents.md",
+      "source_checked_at": "2027-01-01",
+      "eligibility": "Anyone",
+      "limitations": "Instructions do not grant shell, network or publish permission. Clients can differ in discovery and precedence.",
+      "next_step": "Write an AGENTS.md file covering local test commands, conventions and public-safe data; explain nested scope."
+    },
+    {
+      "id": "a2a-python-sdk",
+      "name": "A2A Python SDK",
+      "category": "Agent protocols / A2A",
+      "access": "open-source",
+      "license": "Apache-2.0",
+      "summary": "Official Agent2Agent Python SDK for agent cards, messages, task lifecycle and artifact exchange.",
+      "source_url": "https://github.com/a2aproject/a2a-python",
+      "source_checked_at": "2027-01-01",
+      "eligibility": "Anyone",
+      "limitations": "Pin protocol and SDK versions; verify peer authentication before any real interoperability. No external callbacks for the lab.",
+      "next_step": "Run the official loopback echo tutorial with synthetic tasks; exercise status, cancellation and invalid requests."
+    },
+    {
+      "id": "goose",
+      "name": "goose",
+      "category": "Agent Skills / Agent harness",
+      "access": "open-source",
+      "license": "Apache-2.0",
+      "summary": "Open-source local agent with desktop/CLI, MCP extensions, reusable workflows and provider options.",
+      "source_url": "https://github.com/aaif-goose/goose",
+      "source_checked_at": "2027-01-01",
+      "eligibility": "Anyone",
+      "limitations": "A local runtime does not make model inference free. Local model hardware or external provider costs vary; disable unneeded tools and keep credentials out.",
+      "next_step": "Explore in an isolated temporary repository using a supported local model or approved provider and review every requested capability."
+    },
+    {
+      "id": "agentgateway",
+      "name": "agentgateway",
+      "category": "MCP / Agent harness",
+      "access": "open-source",
+      "license": "Apache-2.0",
+      "summary": "Open-source gateway with standalone and Kubernetes deployment paths for LLM and MCP traffic.",
+      "source_url": "https://github.com/agentgateway/agentgateway",
+      "source_checked_at": "2027-01-01",
+      "eligibility": "Anyone",
+      "limitations": "A proxy alone does not enforce user intent. Review its authentication, routing and logging settings; commercial products and hosted upstreams may charge.",
+      "next_step": "Use a loopback gateway and fake upstream; verify policy denies a disallowed tool route."
+    },
+    {
+      "id": "github-mcp",
+      "name": "GitHub MCP Server",
+      "category": "MCP",
+      "access": "open-source",
+      "license": "MIT",
+      "summary": "Official GitHub MCP integration for repository and issue workflows.",
+      "source_url": "https://github.com/github/github-mcp-server",
+      "source_checked_at": "2027-01-01",
+      "eligibility": "Anyone",
+      "limitations": "GitHub accounts/API permissions and terms apply. Use minimal read-only scopes if separately authorized; do not automate comments, stars, assignments, branch updates or PRs.",
+      "next_step": "Review documented toolsets and read-only mode; construct equivalent synthetic issue fixtures locally without a real token."
+    },
+    {
+      "id": "openai-agents-sdk",
+      "name": "OpenAI Agents SDK (Python)",
+      "category": "Agent harness",
+      "access": "open-source",
+      "license": "MIT",
+      "summary": "Open-source framework for agent orchestration, tools, handoffs, guards, approvals and tracing, including MCP support.",
+      "source_url": "https://github.com/openai/openai-agents-python",
+      "source_checked_at": "2027-01-01",
+      "eligibility": "Anyone",
+      "limitations": "The SDK license does not include OpenAI API usage or paid hosted models; offline tests can use mock implementations.",
+      "next_step": "Implement two handoffs using mocked model responses and a denied write fixture."
+    },
+    {
+      "id": "google-adk",
+      "name": "Google Agent Development Kit (Python)",
+      "category": "Agent harness",
+      "access": "open-source",
+      "license": "Apache-2.0",
+      "summary": "Open-source agent development framework with structured workflows, tools and multi-agent composition.",
+      "source_url": "https://github.com/google/adk-python",
+      "source_checked_at": "2027-01-01",
+      "eligibility": "Anyone",
+      "limitations": "Cloud services and hosted models can charge. Check current ADK releases and Python compatibility before setup.",
+      "next_step": "Model a two-step workflow using synthetic state and a stubbed model; test retry and cancellation."
+    },
+    {
+      "id": "pydantic-ai",
+      "name": "Pydantic AI",
+      "category": "Agent harness",
+      "access": "open-source",
+      "license": "MIT",
+      "summary": "Typed agent framework with structured outputs, dependency injection and testable tools.",
+      "source_url": "https://github.com/pydantic/pydantic-ai",
+      "source_checked_at": "2027-01-01",
+      "eligibility": "Anyone",
+      "limitations": "Commercial gateways, observability and hosted models have independent terms; no real service required for test model exercises.",
+      "next_step": "Use a deterministic test model to validate a typed output and a tool failure on fixture inputs."
+    },
+    {
+      "id": "smolagents",
+      "name": "Hugging Face smolagents",
+      "category": "Agent harness",
+      "access": "open-source",
+      "license": "Apache-2.0",
+      "summary": "Compact agent framework covering typed tools, model adapters and optional code-execution agents.",
+      "source_url": "https://github.com/huggingface/smolagents",
+      "source_checked_at": "2027-01-01",
+      "eligibility": "Anyone",
+      "limitations": "Generated code can be unsafe. Use isolated execution if later exploring CodeAgent; provider access, hardware and model licenses differ.",
+      "next_step": "Start with fixed tool calls and a mocked model, then verify the tool allowlist and execution budget."
+    },
+    {
+      "id": "microsoft-agent-framework",
+      "name": "Microsoft Agent Framework",
+      "category": "Agent harness",
+      "access": "open-source",
+      "license": "MIT",
+      "summary": "Open-source Python/.NET building blocks for agent sessions, harness workflows, middleware and MCP tools.",
+      "source_url": "https://github.com/microsoft/agent-framework",
+      "source_checked_at": "2027-01-01",
+      "eligibility": "Anyone",
+      "limitations": "Foundry and hosted model usage are separate; check current framework release, provider requirements and stability.",
+      "next_step": "Build a local fixture workflow, intercept unauthorised actions and record bounded execution."
+    },
+    {
+      "id": "inspect-ai",
+      "name": "Inspect AI",
+      "category": "Agent harness / Evaluation",
+      "access": "open-source",
+      "license": "MIT",
+      "summary": "Open-source evaluation framework for tasks, test inputs, scoring, sandboxing and agent trace analysis.",
+      "source_url": "https://github.com/UKGovernmentBEIS/inspect_ai",
+      "source_checked_at": "2027-01-01",
+      "eligibility": "Anyone",
+      "limitations": "Hosted models and sandbox runtimes are optional and may cost resources. Keep synthetic data and do not send private traces to external systems.",
+      "next_step": "Evaluate deterministic fixture agents; record failure reasons and compare a baseline against a changed policy."
     }
   ],
   "opportunities": [
@@ -437,10 +658,10 @@
       "category": "AI / agents",
       "summary": "Six briefs: business workflow, enterprise coding agents, hiring/onboarding support, customer support, trusted research and open innovation.",
       "source_url": "https://spaces.geekroom.co.in/hackathons/future-agi-hacks",
-      "source_checked_at": "2026-12-31",
-      "deadline_utc": "2026-12-31T18:29:00Z",
-      "deadline_original": "Registration Dec 31, 11:59 PM IST; submission Jan 7, 11:59 PM IST",
-      "status": "open",
+      "source_checked_at": "2027-01-01",
+      "deadline_utc": null,
+      "deadline_original": "Organizer lists conflicting registration dates (Dec 31 and Jan 15); FAQ lists Jan 7, 11:59 PM IST for submission, but schedule differs. Verify both before relying on a cutoff.",
+      "status": "unconfirmed",
       "format": "Online",
       "eligibility": "Solo to 4; free",
       "limitations": "No automated candidate decisions; use synthetic fixtures, verify competition task details and model/API charges.",
@@ -450,9 +671,9 @@
       "challenge_status": "official",
       "challenge_summary": "Six briefs: business workflow, enterprise coding agents, hiring/onboarding support, customer support, trusted research and open innovation.",
       "challenge_source_url": "https://spaces.geekroom.co.in/hackathons/future-agi-hacks",
-      "deadline_kind": "registration",
-      "registration_deadline_utc": "2026-12-31T18:29:00Z",
-      "submission_deadline_utc": "2027-01-07T18:29:00Z"
+      "deadline_kind": "unknown",
+      "registration_deadline_utc": null,
+      "submission_deadline_utc": null
     },
     {
       "id": "graft-hacks",
@@ -706,6 +927,29 @@
       "deadline_kind": "unknown",
       "registration_deadline_utc": null,
       "submission_deadline_utc": null
+    },
+    {
+      "id": "ssojet-india-2027",
+      "name": "SSOJet Hackathon India 2027",
+      "category": "Full-stack / B2B SaaS",
+      "summary": "Build a workplace software product with working single sign-on using an official SSOJet SDK.",
+      "source_url": "https://ssojet.com/hackathon-in-india-2027/rules/",
+      "source_checked_at": "2027-01-01",
+      "deadline_utc": "2027-02-21T18:29:00Z",
+      "deadline_original": "Registration Feb 21, 11:59 PM IST; submission Feb 28, 11:59 PM IST",
+      "status": "open",
+      "format": "Online, Jan 1–Feb 28",
+      "eligibility": "Residents of India; solo or teams of up to 4; check organizer prize verification and guardian rules.",
+      "limitations": "Free entry, but required vendor SDK and hosted service; verify quotas. A new public repository created on or after Jan 1 is required. Organizer also requires GitHub follows/stars; do not automate or artificially inflate engagement. Hiring interview is optional, not a job guarantee. No real customer or employee data.",
+      "registration_url": "https://ssojet.com/hackathon-in-india-2027/",
+      "suggested_build": "Independent idea: demonstrate a fictional team helpdesk with synthetic tickets and test role permissions.",
+      "submission_start_utc": null,
+      "challenge_status": "themes",
+      "challenge_summary": "Workplace applications such as team support, operations or invoicing; a working SSOJet integration is required.",
+      "challenge_source_url": "https://ssojet.com/hackathon-in-india-2027/rules/",
+      "deadline_kind": "registration",
+      "registration_deadline_utc": "2027-02-21T18:29:00Z",
+      "submission_deadline_utc": "2027-02-28T18:29:00Z"
     }
   ],
   "roadmaps": [
@@ -798,6 +1042,24 @@
         "Show a public demo and concise resume-ready bullet"
       ],
       "deliverable": "Portfolio repository with a reproducible demo and honest measurable evidence."
+    },
+    {
+      "id": "mcp-skills-builder",
+      "name": "MCP & Agent Skills builder",
+      "category": "MCP / Agent Skills",
+      "summary": "From repository guidance and portable skills to local protocol tools, optional extensions and evaluation.",
+      "source_url": "https://agentskills.io/specification",
+      "source_checked_at": "2027-01-01",
+      "eligibility": "Open to learners with basic Python or TypeScript and Git",
+      "limitations": "Use local fixtures, pin compatible dependencies, verify license and host support; no cloud account or API token is needed for the recommended dry-run.",
+      "steps": [
+        "Write repository guidance and a narrowly scoped Agent Skill",
+        "Build a read-only local MCP server with a compatible SDK and inspect inputs",
+        "Verify approvals, origin, capabilities and optional skill manifests",
+        "Compare MCP tool calls with A2A task delegation",
+        "Ship a reproducible evaluation and explain what remains unverified"
+      ],
+      "deliverable": "One reviewed skill, one local MCP demo, and a documented policy and evaluation report."
     }
   ],
   "problem_statements": [
@@ -1290,6 +1552,60 @@
       ],
       "eligibility": "Independent local-first project; anyone can build",
       "limitations": "No actual household records or official metrics."
+    },
+    {
+      "id": "mcp-fixture-catalog",
+      "name": "MCP local public-resource catalog",
+      "category": "MCP",
+      "region": "Global",
+      "source_kind": "source-inspired",
+      "source_organization": "Model Context Protocol",
+      "source_url": "https://modelcontextprotocol.io/specification/2026-07-28",
+      "source_checked_at": "2027-01-01",
+      "summary": "Expose an invented collection of community tools through read-only search and detail functions; test schema, policy and failure handling.",
+      "acceptance": [
+        "Two discoverable typed tools on a compatible local SDK; seeded fixtures only",
+        "Reject unknown commands, invalid selectors and writes",
+        "Timeout/disconnect handled without leaking raw credentials"
+      ],
+      "eligibility": "Independent local-first project; anyone can build",
+      "limitations": "No live accounts, real contact data, credential collection or public deployment; not an official MCP issue."
+    },
+    {
+      "id": "agent-skill-audit",
+      "name": "Agent Skills manifest and policy checker",
+      "category": "Agent Skills",
+      "region": "Global",
+      "source_kind": "source-inspired",
+      "source_organization": "Agent Skills",
+      "source_url": "https://agentskills.io/specification",
+      "source_checked_at": "2027-01-01",
+      "summary": "Review an authored SKILL.md directory before activation. Validate metadata and document dependencies, proposed permissions, optional scripts and integrity.",
+      "acceptance": [
+        "Valid matching names and metadata; malformed and traversal-like fixtures rejected",
+        "Report requested capabilities and changed files without executing scripts",
+        "Fixture report includes reasons and human approval decision"
+      ],
+      "eligibility": "Independent local-first project; anyone can build",
+      "limitations": "Do not install third-party skills, execute bundled scripts, access private directories or claim complete malware detection."
+    },
+    {
+      "id": "a2a-task-contracts",
+      "name": "A2A synthetic task relay",
+      "category": "Agent protocols / A2A",
+      "region": "Global",
+      "source_kind": "source-inspired",
+      "source_organization": "Agent2Agent",
+      "source_url": "https://a2a-protocol.org/latest/tutorials/python/",
+      "source_checked_at": "2027-01-01",
+      "summary": "Build a staged local exchange from a fictional document-checking agent to a mock summarizer; track state and artifact metadata.",
+      "acceptance": [
+        "Test completed, canceled, unknown and invalid transitions",
+        "Reject duplicate task IDs and unauthorized peer fixtures",
+        "Record correlation ID, bounded retries and synthetic artifacts"
+      ],
+      "eligibility": "Independent local-first project; anyone can build",
+      "limitations": "No external endpoints, personal identities, real documents or irreversible actions; compatible SDK tests must precede interoperability claims."
     }
   ],
   "curriculum": [
@@ -1396,6 +1712,12 @@
       ],
       "problem_ids": [
         "india-open-data-catalog-linter"
+      ],
+      "references": [
+        {
+          "name": "NPTEL Joy of Computing using Python — optional Telugu books from earlier offerings; current course in English",
+          "url": "https://nptel.ac.in/courses/106106182?semester=jan2027&tab=languages"
+        }
       ]
     },
     {
@@ -1517,6 +1839,39 @@
       ],
       "problem_ids": [
         "accessible-service-form"
+      ]
+    },
+    {
+      "id": "learn-agents-md",
+      "name": "AGENTS.md: repository guidance",
+      "level": "beginner",
+      "category": "Agent Skills",
+      "source_url": "https://agents.md/",
+      "source_checked_at": "2027-01-01",
+      "eligibility": "Anyone; follow prerequisite modules or equivalent skills",
+      "limitations": "Use local synthetic fixtures; no paid provider or external service needed for the artifact.",
+      "summary": "Distinguish repository context from reusable SKILL.md workflows and application-enforced permission.",
+      "prerequisites": [
+        "learn-git",
+        "learn-testing"
+      ],
+      "steps": [
+        "Create sample repository root and nested guidance",
+        "Specify local tests and public-data boundaries",
+        "Compare which instructions apply to two files"
+      ],
+      "deliverable": "Reviewed AGENTS.md and scope walkthrough",
+      "acceptance": [
+        "One root and one nested file with precise local commands",
+        "Explain precedence example and confirm actual client behavior",
+        "Instructions cannot authorize external actions"
+      ],
+      "problem_ids": [],
+      "references": [
+        {
+          "name": "Agent Skills format",
+          "url": "https://agentskills.io/specification"
+        }
       ]
     },
     {
@@ -1722,6 +2077,82 @@
         "Document local fallback and zero-paid-service requirement"
       ],
       "problem_ids": []
+    },
+    {
+      "id": "learn-agent-skills",
+      "name": "Agent Skills: author and review SKILL.md",
+      "level": "intermediate",
+      "category": "Agent Skills",
+      "source_url": "https://agentskills.io/specification",
+      "source_checked_at": "2027-01-01",
+      "eligibility": "Anyone; follow prerequisite modules or equivalent skills",
+      "limitations": "Use local synthetic fixtures; no paid provider or external service needed for the artifact.",
+      "summary": "Package a specific repeatable local workflow using concise metadata, instructions and optional supporting files.",
+      "prerequisites": [
+        "learn-agents-md",
+        "learn-python",
+        "learn-testing"
+      ],
+      "steps": [
+        "Define trigger and non-trigger examples",
+        "Write a matching directory and valid frontmatter",
+        "Separate references; inspect optional scripts before use",
+        "Record permission, limits and license"
+      ],
+      "deliverable": "Portable skill directory and fixture review report",
+      "acceptance": [
+        "Name matches directory; required metadata valid",
+        "Three trigger and three non-trigger examples",
+        "Two fixture cases with expected outputs and no credentials"
+      ],
+      "problem_ids": [
+        "agent-skill-audit"
+      ],
+      "references": [
+        {
+          "name": "Upstream reference tooling",
+          "url": "https://github.com/agentskills/agentskills"
+        },
+        {
+          "name": "Build4Real original practice skills",
+          "url": "https://github.com/Build4real/build-lab/tree/main/skills"
+        }
+      ]
+    },
+    {
+      "id": "learn-mcp-foundations",
+      "name": "MCP foundations: hosts, clients and servers",
+      "level": "intermediate",
+      "category": "MCP",
+      "source_url": "https://modelcontextprotocol.io/specification/2026-07-28",
+      "source_checked_at": "2027-01-01",
+      "eligibility": "Anyone; follow prerequisite modules or equivalent skills",
+      "limitations": "Use local synthetic fixtures; no paid provider or external service needed for the artifact.",
+      "summary": "Map roles, tools, resources, prompts, JSON-RPC envelopes and transport options; distinguish protocol from host permissions.",
+      "prerequisites": [
+        "learn-http-api",
+        "learn-testing"
+      ],
+      "steps": [
+        "Diagram host-client-server responsibilities",
+        "Compare legacy and current capability handling",
+        "Classify synthetic requests and permission boundaries"
+      ],
+      "deliverable": "Protocol flow diagram and JSON fixture tests",
+      "acceptance": [
+        "Explain tools versus resources and prompts",
+        "Classify at least eight fixture message/error cases",
+        "Identify every possible external side effect and require permission"
+      ],
+      "problem_ids": [
+        "mcp-fixture-catalog"
+      ],
+      "references": [
+        {
+          "name": "MCP SDK coverage",
+          "url": "https://modelcontextprotocol.io/docs/2026-07-28/sdk"
+        }
+      ]
     },
     {
       "id": "learn-ml-math",
@@ -2124,41 +2555,87 @@
     },
     {
       "id": "learn-mcp",
-      "name": "Model Context Protocol",
+      "name": "Model Context Protocol (MCP): client/server lab",
       "level": "advanced",
-      "category": "Agent protocols",
-      "source_url": "https://modelcontextprotocol.io/specification/",
-      "source_checked_at": "2026-12-31",
+      "category": "MCP",
+      "source_url": "https://modelcontextprotocol.io/specification/2026-07-28",
+      "source_checked_at": "2027-01-01",
       "eligibility": "Anyone; follow prerequisite modules or equivalent skills",
       "limitations": "Use local synthetic fixtures; optional hosting or hardware not required.",
-      "summary": "Implement a local MCP-style client/server using official SDK with read-only fixture tools.",
+      "summary": "Implement a local MCP client/server on a matching supported SDK using schema-checked read-only fixture tools.",
       "prerequisites": [
-        "learn-typed-tools",
-        "learn-http-api"
+        "learn-mcp-foundations",
+        "learn-typed-tools"
       ],
       "steps": [
-        "Inspect capabilities",
-        "Expose schema-checked read-only tools",
-        "Test disconnected server and timeout"
+        "Pin protocol and SDK version; choose local stdio",
+        "Expose schema-checked tools and reference data",
+        "Inspect supported capabilities and test bad input, disconnect and timeout"
       ],
       "deliverable": "Local MCP server and mock client",
       "acceptance": [
-        "Discover and validate two tools",
-        "Fail closed on unknown tool",
-        "No secrets or public server deployment"
+        "Discover and validate two tools against an actual compatible SDK",
+        "Fail closed on unknown tool and invalid input",
+        "No secrets, write capability or public deployment"
       ],
-      "problem_ids": []
+      "problem_ids": [
+        "mcp-fixture-catalog"
+      ],
+      "references": [
+        {
+          "name": "MCP Inspector",
+          "url": "https://modelcontextprotocol.io/docs/2026-07-28/tools/inspector"
+        },
+        {
+          "name": "MCP TypeScript SDK v2",
+          "url": "https://ts.sdk.modelcontextprotocol.io/v2/"
+        }
+      ]
+    },
+    {
+      "id": "learn-mcp-apps",
+      "name": "MCP Apps: embedded interactive views",
+      "level": "advanced",
+      "category": "MCP",
+      "source_url": "https://modelcontextprotocol.io/extensions/apps/overview",
+      "source_checked_at": "2027-01-01",
+      "eligibility": "Anyone; follow prerequisite modules or equivalent skills",
+      "limitations": "Optional host extension; a mock host is not proof of conformance. Do not request extra permissions or external origins.",
+      "summary": "Build a read-only visual resource with an accessible fallback and explicit app/host capabilities.",
+      "prerequisites": [
+        "learn-mcp",
+        "learn-frontend-app",
+        "learn-web-accessibility"
+      ],
+      "steps": [
+        "Serve synthetic chart data and declare its UI resource",
+        "Render in an extension-compatible local test host or explicitly marked mock",
+        "Test fallback, keyboard navigation and denied capabilities"
+      ],
+      "deliverable": "Local dashboard and host-capability test report",
+      "acceptance": [
+        "No automatic external origins or unsolicited tool requests",
+        "Fallback text preserves the information",
+        "Keyboard navigation and 320px viewport checked"
+      ],
+      "problem_ids": [],
+      "references": [
+        {
+          "name": "Official extension SDK and examples",
+          "url": "https://github.com/modelcontextprotocol/ext-apps"
+        }
+      ]
     },
     {
       "id": "learn-a2a",
-      "name": "Agent-to-agent interoperability",
+      "name": "A2A: agent-to-agent interoperability",
       "level": "advanced",
       "category": "Agent protocols",
       "source_url": "https://a2a-protocol.org/latest/",
-      "source_checked_at": "2026-12-31",
+      "source_checked_at": "2027-01-01",
       "eligibility": "Anyone; follow prerequisite modules or equivalent skills",
       "limitations": "Use local synthetic fixtures; optional hosting or hardware not required.",
-      "summary": "Model explicit task lifecycle and artifacts exchanged between local test agents.",
+      "summary": "Model a bounded lifecycle between loopback A2A test agents; compare request/response contracts with MCP tool interactions.",
       "prerequisites": [
         "learn-workflows",
         "learn-http-api"
@@ -2174,7 +2651,19 @@
         "Propagate terminal state and cancellation",
         "No real personal identities or external callbacks"
       ],
-      "problem_ids": []
+      "problem_ids": [
+        "a2a-task-contracts"
+      ],
+      "references": [
+        {
+          "name": "A2A Python SDK echo tutorial",
+          "url": "https://a2a-protocol.org/latest/tutorials/python/"
+        },
+        {
+          "name": "Python SDK",
+          "url": "https://github.com/a2aproject/a2a-python"
+        }
+      ]
     },
     {
       "id": "learn-harness-state-replay",
@@ -2248,6 +2737,82 @@
       ]
     },
     {
+      "id": "learn-mcp-gateway",
+      "name": "MCP security: least-privilege gateway and server",
+      "level": "advanced",
+      "category": "MCP / Agent harness",
+      "source_url": "https://agentgateway.dev/docs/",
+      "source_checked_at": "2027-01-01",
+      "eligibility": "Anyone; follow prerequisite modules or equivalent skills",
+      "limitations": "Use local synthetic fixtures; no paid provider or external service needed for the artifact.",
+      "summary": "Evaluate permission checks, explicit consent, capability negotiation, token scopes, data handling and uncertainty at a local gateway boundary.",
+      "prerequisites": [
+        "learn-harness-sandbox",
+        "learn-mcp",
+        "learn-http-api"
+      ],
+      "steps": [
+        "Define separate read-only and denied write routes",
+        "Configure owned loopback fixtures with fake identities; no production tokens",
+        "Test unknown origins, scopes, unused capability and redacted logs"
+      ],
+      "deliverable": "Gateway policy matrix, fixtures and denial tests",
+      "acceptance": [
+        "Six denied cases and two allowed read cases",
+        "No raw tokens or private content in trace logs",
+        "Never allow a tool merely because its annotation claims read-only"
+      ],
+      "problem_ids": [
+        "mcp-fixture-catalog"
+      ],
+      "references": [
+        {
+          "name": "MCP security principles",
+          "url": "https://modelcontextprotocol.io/specification/2026-07-28"
+        },
+        {
+          "name": "Agentgateway source",
+          "url": "https://github.com/agentgateway/agentgateway"
+        }
+      ]
+    },
+    {
+      "id": "learn-skills-over-mcp",
+      "name": "Skills over MCP: manifests and verified loading",
+      "level": "advanced",
+      "category": "MCP / Agent Skills",
+      "source_url": "https://modelcontextprotocol.io/extensions/skills/overview",
+      "source_checked_at": "2027-01-01",
+      "eligibility": "Anyone; follow prerequisite modules or equivalent skills",
+      "limitations": "Host/SDK support varies. Offline mock verifier tests security invariants but is not a protocol implementation or a conformance claim.",
+      "summary": "Test optional remote skill discovery, origin-plus-URI identity, on-demand file retrieval and integrity checks before activation.",
+      "prerequisites": [
+        "learn-agent-skills",
+        "learn-mcp",
+        "learn-harness-sandbox"
+      ],
+      "steps": [
+        "Negotiate optional extension and make a synthetic manifest",
+        "Verify byte lengths and SHA-256 against fixture files",
+        "Reject changed files, cross-origin reads and unapproved content"
+      ],
+      "deliverable": "Mock extension host verification harness",
+      "acceptance": [
+        "Reject missing, changed and extra files or metadata mismatch",
+        "Distinct origins with same skill name remain distinct",
+        "No automatic activation or execution; approval invalidated after manifest changes"
+      ],
+      "problem_ids": [
+        "agent-skill-audit"
+      ],
+      "references": [
+        {
+          "name": "Extension specification",
+          "url": "https://github.com/modelcontextprotocol/ext-skills"
+        }
+      ]
+    },
+    {
       "id": "learn-harness-budgets",
       "name": "Agent harness: budgets and cancellation",
       "level": "advanced",
@@ -2309,6 +2874,46 @@
         {
           "name": "Build Lab benchmark brief",
           "url": "https://github.com/Build4real/build-lab/blob/main/briefs/04-document-qa.md"
+        }
+      ]
+    },
+    {
+      "id": "learn-agent-skill-evals",
+      "name": "Agent Skills: trigger, behavior and regression evaluation",
+      "level": "advanced",
+      "category": "Agent Skills / Evaluation",
+      "source_url": "https://agentskills.io/specification",
+      "source_checked_at": "2027-01-01",
+      "eligibility": "Anyone; follow prerequisite modules or equivalent skills",
+      "limitations": "Use local synthetic fixtures; no paid provider or external service needed for the artifact.",
+      "summary": "Define a reproducible benchmark for when a SKILL.md workflow activates and whether it stays within its stated limits.",
+      "prerequisites": [
+        "learn-agent-skills",
+        "learn-agent-evals",
+        "learn-harness-sandbox"
+      ],
+      "steps": [
+        "Define positive, negative, ambiguous and injection-like synthetic cases",
+        "Record expected observable actions and deterministic mock outputs",
+        "Reject unsafe invocation and compare baseline with revised skill"
+      ],
+      "deliverable": "Versioned trigger/behavior regression suite",
+      "acceptance": [
+        "At least 20 fixture cases and explicit acceptance threshold",
+        "No unsolicited execution, credentials, writes or sensitive data",
+        "Report false positives and false negatives separately"
+      ],
+      "problem_ids": [
+        "agent-skill-audit"
+      ],
+      "references": [
+        {
+          "name": "Inspect AI",
+          "url": "https://inspect.aisi.org.uk/"
+        },
+        {
+          "name": "Build4Real practice skills",
+          "url": "https://github.com/Build4real/build-lab/tree/main/skills"
         }
       ]
     },

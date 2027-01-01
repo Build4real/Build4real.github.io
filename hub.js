@@ -1,14 +1,30 @@
 import {store,bindStorage,bindProposal} from './privacy-ui.mjs';
-import {queueKey,lanes,safeURL,githubIssue,taskState,setTaskState,catalogRows,filterRows} from './hub-model.mjs?v=curriculum-1';
+import {queueKey,lanes,safeURL,githubIssue,taskState,setTaskState,catalogRows,filterRows,catalogTopics} from './hub-model.mjs?v=workbench-2';
 const node = id => document.getElementById(id);
 const make = (tag,text,cls) => { const el = document.createElement(tag); if (text !== undefined) el.textContent = text; if(cls)el.className=cls; return el; };
 let rows = [];
+let catalogReady = false;
+const topicButtons = Array.from(document.querySelectorAll('[data-topic]'));
+function syncTopics() {
+  const selected=node('resource-type').value;
+  for (const button of topicButtons) button.setAttribute('aria-pressed',String(button.dataset.topic===selected));
+}
+function resetFilters(topic='all') {
+  node('resource-type').value=catalogTopics.includes(topic)?topic:'all';
+  node('resource-level').value='all';
+  node('resource-search').value='';
+  renderResources();
+}
 function renderResources() {
+  syncTopics();
+  if (!catalogReady) return;
   const matches = filterRows(rows,node('resource-search').value,node('resource-type').value,node('resource-level').value);
-  node('resource-count').textContent = matches.length + ' matching resources, modules and challenges';
+  node('resource-count').textContent = matches.length + ' of ' + rows.length + ' catalog entries';
   const cards = matches.map(item => {
     const card = make('article',undefined,'resource-card');
-    card.append(make('span',item.tag || item.category,'tag'),make('h3',item.name),make('p',item.summary));
+    card.dataset.type=item.type;
+    const kindLabels={tools:'Tool / resource',benefits:'Student benefit',curriculum:'Learning module',learning:'Roadmap',events:'Hackathon',problems:'Problem brief',projects:'Project path'};
+    card.append(make('small',kindLabels[item.type] || 'Resource','entry-kind'),make('span',item.tag || item.category,'tag'),make('h3',item.name),make('p',item.summary));
     if(item.detail)card.append(make('p',item.type==='curriculum' ? 'Build: '+item.detail : item.detail));
     if(item.type==='curriculum'){
       card.append(make('small',item.prerequisiteNames?.length?'Prerequisites: '+item.prerequisiteNames.join(', '):'Prerequisites: none'));
@@ -24,31 +40,44 @@ function renderResources() {
       for(const entry of item.challenge_links ?? []){const url=safeURL(entry.url);if(url){const a=make('a',entry.name+' ↗');a.href=url;card.append(a);}}
       if(item.suggested_build)card.append(make('small','Independent build idea: '+item.suggested_build));
     }
+    if(item.registrationDetails){const a=make('a','Registration details ↗');a.href=item.registrationDetails;card.append(a);}
     if(item.acceptance?.length){const details=make('details');details.append(make('summary','Acceptance criteria'));const list=make('ul');item.acceptance.forEach(s=>list.append(make('li',s)));details.append(list);card.append(details);}
     if(item.issue_url){const url=githubIssue(item.issue_url);if(url){const a=make('a','View Build Lab issue ↗');a.href=url;card.append(a);}}
     if(item.eligibility)card.append(make('small','Eligibility: '+item.eligibility));
     if(item.limitations)card.append(make('small',item.limitations));
     if(item.source_checked_at)card.append(make('small','Source checked '+item.source_checked_at));
-    const link = safeURL(item.source_url);if(link){ const a=make('a','Official source ↗');a.href=link;card.append(a);}
+    const link = safeURL(item.source_url);if(link){ const a=make('a','Official source ↗','source-link');a.href=link;card.append(a);}
     return card;
   });
   node('resources').replaceChildren(...cards);
-  if (!cards.length)node('resources').append(make('p','No results. Try a broader query or category.'));
+  if (!cards.length) {
+    const empty=make('div',undefined,'empty-state');
+    empty.append(make('h3','No matching entries'),make('p','Try a different term, choose another topic, or reset the filters.'));
+    const reset=make('button','Show all entries','secondary');reset.type='button';reset.addEventListener('click',()=>{resetFilters();node('resource-search').focus();});
+    empty.append(reset);node('resources').append(empty);
+  }
 }
 node('resource-search').addEventListener('input',renderResources);
 node('resource-type').addEventListener('change',()=>{
-  if(node('resource-type').value!=='curriculum')node('resource-level').value='all';
+  if(!['curriculum','mcp','skills'].includes(node('resource-type').value))node('resource-level').value='all';
   renderResources();
 });
 node('resource-level').addEventListener('change',()=>{
-  if(node('resource-level').value!=='all')node('resource-type').value='curriculum';
+  if(node('resource-level').value!=='all'&&!['mcp','skills'].includes(node('resource-type').value))node('resource-type').value='curriculum';
   renderResources();
 });
-document.querySelectorAll('[data-filter]').forEach(link=>link.addEventListener('click',()=>{node('resource-type').value=link.dataset.filter;node('resource-level').value='all';renderResources();}));
+topicButtons.forEach(button=>button.addEventListener('click',()=>resetFilters(button.dataset.topic)));
+document.querySelectorAll('[data-filter]').forEach(link=>link.addEventListener('click',()=>resetFilters(link.dataset.filter)));
+node('resource-reset').addEventListener('click',()=>resetFilters());
+const initialTopic=new URLSearchParams(location.search).get('topic');
+if(catalogTopics.includes(initialTopic)) resetFilters(initialTopic);
+syncTopics();
 try {
-  const response = await fetch('./data/catalog.json?v=curriculum-1',{signal:AbortSignal.timeout(10000)});
+  const response = await fetch('./data/catalog.json?v=workbench-2',{signal:AbortSignal.timeout(10000)});
   if(!response.ok)throw Error();
   rows = catalogRows(await response.json());
+  catalogReady = true;
+  for(const count of document.querySelectorAll('[data-topic-count]'))count.textContent=String(filterRows(rows,'',count.dataset.topic).length);
   renderResources();
 } catch {node('resource-count').textContent='Local catalog unavailable. Use official source links in the community workspace.';}
 let queue=[];

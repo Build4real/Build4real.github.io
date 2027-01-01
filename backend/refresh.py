@@ -15,7 +15,7 @@ def search(expression, limit=50):
         return json.load(response)["items"]
 
 def refresh():
-    discovery = 'is:open is:issue archived:false label:"good first issue"'
+    discovery = 'is:public is:open is:issue archived:false label:"good first issue"'
     issues = search(discovery)
     items = [{"title": i["title"], "url": i["html_url"], "updated": i["updated_at"],
               "repo": "/".join(i["repository_url"].split("/")[-2:])} for i in issues]
